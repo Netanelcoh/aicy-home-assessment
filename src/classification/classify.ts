@@ -1,7 +1,7 @@
 import type { Device, Evidence } from '../types.js';
 import { decide, INSUFFICIENT_EVIDENCE, type RuleResult } from './rules-classifier.js';
 import { PROBE_CONF } from './signals.js';
-import type { LlmCandidate, LlmClassifier } from './llm/llm-classifier.js';
+import type { DeviceClassifier, LlmCandidate } from './llm/llm-classifier.js';
 import type { LlmVerdict } from './llm/llm-response.js';
 
 const ev = (signal: string, description: string, weight = 0): Evidence => ({
@@ -64,7 +64,7 @@ function applyLlm(device: Device, rules: RuleResult, v: LlmVerdict): void {
 }
 
 /** Rules first; the LLM only for low-confidence devices that have something to reason about. */
-export async function classifyDevices(devices: Device[], llm: LlmClassifier): Promise<void> {
+export async function classifyDevices(devices: Device[], llm: DeviceClassifier): Promise<void> {
   const pending: { device: Device; rules: RuleResult }[] = [];
 
   for (const device of devices) {
