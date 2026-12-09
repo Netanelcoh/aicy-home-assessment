@@ -21,7 +21,12 @@ function buildLlm(config: Config): DeviceClassifier {
   return new LlmClassifier(
     new AnthropicLlmClient(config.anthropicApiKey),
     new FileLlmCache(path.join(config.cacheDir, 'llm.json')),
-    { model: config.llmModel },
+    {
+      model: config.llmModel,
+      concurrency: config.llmConcurrency,
+      batchSize: config.llmBatchSize,
+      maxRetries: config.llmMaxRetries,
+    },
     consoleLogger,
   );
 }
@@ -53,7 +58,7 @@ async function main(): Promise<number> {
     [
       `scans: ${result.reports.length} xml (${skipped} skipped), ${result.ignoredFiles.length} other files ignored`,
       `devices: ${result.devices.length} (${counts})`,
-      `llm: ${u.calls} call(s), ${u.cachedHits} cache hit(s), ${u.inputTokens} in / ${u.outputTokens} out tokens`,
+      `llm: ${u.calls} call(s), ${u.cachedHits} cache hit(s), ${u.retries} retry(ies), ${u.inputTokens} in / ${u.outputTokens} out tokens`,
       ...result.outputFiles.map((f) => `wrote ${path.relative(process.cwd(), f)}`),
       '',
     ].join('\n'),

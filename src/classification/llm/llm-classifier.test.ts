@@ -84,14 +84,14 @@ describe('LlmClassifier', () => {
     const second = new LlmClassifier(client, cache, cfg, silentLogger);
     const r2 = await second.classify([candidate('y'), candidate('x')]); // order does not matter
     expect(r2.status).toBe('ok');
-    expect(second.usage).toMatchObject({ calls: 0, cachedHits: 1 });
+    expect(second.usage).toMatchObject({ calls: 0, cachedHits: 2 });
     expect(client.calls).toHaveLength(1);
   });
 
   it('DisabledLlmClassifier reports unavailable with its reason and zero usage', async () => {
     const c = new DisabledLlmClassifier('m', '--no-llm');
     expect(await c.classify([candidate('x')])).toEqual({ status: 'unavailable', reason: '--no-llm' });
-    expect(c.usage).toEqual({ model: 'm', calls: 0, cachedHits: 0, inputTokens: 0, outputTokens: 0 });
+    expect(c.usage).toEqual({ model: 'm', calls: 0, cachedHits: 0, retries: 0, inputTokens: 0, outputTokens: 0 });
   });
 
   it('survives an API error and does not cache it', async () => {
@@ -101,6 +101,105 @@ describe('LlmClassifier', () => {
     const r = await c.classify([candidate('x')]);
     expect(r.status).toBe('unavailable');
     expect(cache.entries.size).toBe(0);
+  });
+});
+
+/** Answers every device in the request as iot, so any batch split works. */
+const answerAll = (req: LlmRequest) =>
+  JSON.stringify(
+    (JSON.parse(req.user) as { devices: LlmCandidate[] }).devices.map((d) => ({
+      id: d.id,
+      type: 'iot',
+      confidence: 0.7,
+      evidence: ['open_ports: 8008'],
+    })),
+  );
+const sentIds = (req: LlmRequest) => (JSON.parse(req.user) as { devices: LlmCandidate[] }).devices.map((d) => d.id);
+const fast = { model: 'm', retryBaseDelayMs: 0 };
+
+describe('LlmClassifier batching, concurrency and retry', () => {
+  it('splits misses into sorted batches and keeps at most `concurrency` calls in flight', async () => {
+    let inFlight = 0;
+    let maxInFlight = 0;
+    const calls: LlmRequest[] = [];
+    const client: LlmClient = {
+      async complete(req) {
+        calls.push(req);
+        maxInFlight = Math.max(maxInFlight, ++inFlight);
+        await new Promise((r) => setTimeout(r, 5));
+        inFlight--;
+        return { text: answerAll(req), inputTokens: 10, outputTokens: 5 };
+      },
+    };
+    const c = new LlmClassifier(client, new MemoryLlmCache(), { ...fast, batchSize: 2, concurrency: 2 }, silentLogger);
+    const r = await c.classify(['e', 'c', 'a', 'd', 'b'].map(candidate));
+
+    expect(r.status).toBe('ok');
+    expect(calls.map(sentIds).sort()).toEqual([['a', 'b'], ['c', 'd'], ['e']]);
+    expect(maxInFlight).toBe(2);
+    expect(c.usage).toMatchObject({ calls: 3, inputTokens: 30, outputTokens: 15 });
+    if (r.status === 'ok') expect([...r.verdicts.keys()].sort()).toEqual(['a', 'b', 'c', 'd', 'e']);
+  });
+
+  it('caches per device: a re-run with one new device sends only that device', async () => {
+    const client = new FakeClient(answerAll);
+    const cache = new MemoryLlmCache();
+    await new LlmClassifier(client, cache, fast, silentLogger).classify([candidate('a'), candidate('b')]);
+
+    const second = new LlmClassifier(client, cache, fast, silentLogger);
+    const r = await second.classify([candidate('a'), candidate('b'), candidate('c')]);
+    expect(r.status).toBe('ok');
+    expect(client.calls).toHaveLength(2);
+    expect(sentIds(client.calls[1]!)).toEqual(['c']);
+    expect(second.usage).toMatchObject({ calls: 1, cachedHits: 2 });
+  });
+
+  it('retries rate limits and server errors, then succeeds', async () => {
+    let n = 0;
+    const client: LlmClient = {
+      async complete(req) {
+        n++;
+        if (n === 1) throw Object.assign(new Error('rate limited'), { status: 429 });
+        if (n === 2) throw Object.assign(new Error('overloaded'), { status: 529 });
+        return { text: answerAll(req), inputTokens: 1, outputTokens: 1 };
+      },
+    };
+    const c = new LlmClassifier(client, new MemoryLlmCache(), fast, silentLogger);
+    const r = await c.classify([candidate('a')]);
+    expect(r.status).toBe('ok');
+    expect(c.usage).toMatchObject({ calls: 1, retries: 2 });
+  });
+
+  it('does not retry a client error (400)', async () => {
+    let n = 0;
+    const client: LlmClient = {
+      complete: async () => {
+        n++;
+        throw Object.assign(new Error('bad request'), { status: 400 });
+      },
+    };
+    const c = new LlmClassifier(client, new MemoryLlmCache(), fast, silentLogger);
+    expect((await c.classify([candidate('a')])).status).toBe('unavailable');
+    expect(n).toBe(1);
+  });
+
+  it('a batch that exhausts its retries only affects its own devices', async () => {
+    const client: LlmClient = {
+      async complete(req) {
+        if (sentIds(req).includes('a')) throw Object.assign(new Error('server error'), { status: 500 });
+        return { text: answerAll(req), inputTokens: 1, outputTokens: 1 };
+      },
+    };
+    const cache = new MemoryLlmCache();
+    const c = new LlmClassifier(client, cache, { ...fast, batchSize: 1, maxRetries: 2 }, silentLogger);
+    const r = await c.classify([candidate('a'), candidate('b')]);
+    expect(r.status).toBe('ok');
+    if (r.status !== 'ok') return;
+    expect(r.verdicts.has('b')).toBe(true);
+    expect(r.verdicts.has('a')).toBe(false);
+    expect(r.rejected).toEqual([{ id: 'a', reason: 'LLM call failed: server error' }]);
+    expect(c.usage.retries).toBe(2);
+    expect(cache.entries.size).toBe(1);
   });
 });
 

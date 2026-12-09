@@ -3,6 +3,8 @@ import type { Logger } from '../../logger.js';
 import { DEVICE_TYPES } from '../../types.js';
 import { cacheKey, type LlmCache } from './llm-cache.js';
 import { validateLlmResponse, type LlmVerdict } from './llm-response.js';
+import { chunk, mapWithConcurrency } from './concurrency.js';
+import { withRetry } from './retry.js';
 
 export type LlmRequest = { model: string; system: string; user: string; maxTokens: number };
 export type LlmCompletion = { text: string; inputTokens: number; outputTokens: number };
@@ -32,7 +34,22 @@ export type DeviceClassifier = {
   classify(candidates: LlmCandidate[]): Promise<LlmOutcome>;
 };
 
-export type LlmClassifierConfig = { model: string };
+export type LlmClassifierConfig = {
+  model: string;
+  /** Most requests in flight at once. */
+  concurrency?: number;
+  /** Most devices per request. */
+  batchSize?: number;
+  /** Extra attempts per request on rate limits, server errors and dropped connections. */
+  maxRetries?: number;
+  /** First backoff step; tests pass 0. */
+  retryBaseDelayMs?: number;
+};
+
+export const LLM_DEFAULTS = { concurrency: 4, batchSize: 25, maxRetries: 4, retryBaseDelayMs: 1000 } as const;
+const RETRY_MAX_DELAY_MS = 30_000;
+/** Bump when the cached value format changes. */
+const CACHE_VERSION = 1;
 
 const TOKENS_PER_DEVICE = 160;
 const MAX_TOKENS_CAP = 8000;
@@ -48,7 +65,7 @@ Rules:
 Answer with JSON only, no prose: [{"id": "...", "type": "...", "confidence": 0.0, "evidence": ["..."]}], one item per input device.`;
 
 function emptyUsage(model: string): LlmUsage {
-  return { model, calls: 0, cachedHits: 0, inputTokens: 0, outputTokens: 0 };
+  return { model, calls: 0, cachedHits: 0, retries: 0, inputTokens: 0, outputTokens: 0 };
 }
 
 /** Used when the LLM is off (--no-llm, LLM_ENABLED=false, no API key): every candidate becomes unknown. */
@@ -68,60 +85,124 @@ export class DisabledLlmClassifier implements DeviceClassifier {
   }
 }
 
-/** One batched request for all candidates, cached on disk by request hash. */
+type Rejection = { id?: string; reason: string };
+type BatchResult =
+  | { ok: true; verdicts: Map<string, LlmVerdict>; rejected: Rejection[] }
+  | { ok: false; ids: string[]; reason: string };
+
+/**
+ * Candidates without a cached answer are split into batches, sent concurrently (bounded),
+ * each retried on transient errors. Answers are cached per device, so a re-run on the same
+ * input makes zero calls and a changed device only costs its own share of a request.
+ */
 export class LlmClassifier implements DeviceClassifier {
   readonly usage: LlmUsage;
+  private readonly settings: Required<LlmClassifierConfig>;
 
   constructor(
     private readonly client: LlmClient,
     private readonly cache: LlmCache,
-    private readonly config: LlmClassifierConfig,
+    config: LlmClassifierConfig,
     private readonly logger: Logger,
   ) {
+    this.settings = { ...LLM_DEFAULTS, ...config };
     this.usage = emptyUsage(config.model);
   }
 
   async classify(candidates: LlmCandidate[]): Promise<LlmOutcome> {
     if (candidates.length === 0) return { status: 'ok', verdicts: new Map(), rejected: [] };
 
+    // Sorted so the same set of misses always forms the same batches and request text.
     const sorted = [...candidates].sort((a, b) => a.id.localeCompare(b.id));
-    const request: LlmRequest = {
-      model: this.config.model,
-      system: SYSTEM_PROMPT,
-      user: JSON.stringify({ devices: sorted }),
-      maxTokens: Math.min(MAX_TOKENS_CAP, 200 + TOKENS_PER_DEVICE * sorted.length),
-    };
-    const ids = sorted.map((c) => c.id);
-    const key = cacheKey(request);
+    const verdicts = new Map<string, LlmVerdict>();
+    const rejected: Rejection[] = [];
+    const keys = new Map<string, string>();
+    const misses: LlmCandidate[] = [];
 
-    const cached = await this.safeCacheGet(key);
-    if (cached !== undefined) {
-      this.usage.cachedHits++;
-      return this.toOutcome(cached, ids);
+    for (const c of sorted) {
+      const key = this.keyFor(c);
+      keys.set(c.id, key);
+      const hit = await this.cachedVerdict(key, c.id);
+      if (hit) {
+        verdicts.set(c.id, hit);
+        this.usage.cachedHits++;
+      } else {
+        misses.push(c);
+      }
     }
+
+    const results = await mapWithConcurrency(chunk(misses, this.settings.batchSize), this.settings.concurrency, (batch) =>
+      this.runBatch(batch, keys),
+    );
+    await this.safeFlush();
+
+    const failures: string[] = [];
+    for (const r of results) {
+      if (r.ok) {
+        for (const [id, v] of r.verdicts) verdicts.set(id, v);
+        rejected.push(...r.rejected);
+      } else {
+        failures.push(r.reason);
+        for (const id of r.ids) rejected.push({ id, reason: r.reason });
+      }
+    }
+    // Nothing answered at all: same as before batching, the whole LLM step is unavailable.
+    if (failures.length === results.length && failures.length > 0 && verdicts.size === 0) {
+      return { status: 'unavailable', reason: failures[0]! };
+    }
+    return { status: 'ok', verdicts, rejected };
+  }
+
+  private keyFor(candidate: LlmCandidate): string {
+    return cacheKey({ v: CACHE_VERSION, model: this.settings.model, system: SYSTEM_PROMPT, candidate });
+  }
+
+  private async runBatch(batch: LlmCandidate[], keys: Map<string, string>): Promise<BatchResult> {
+    const ids = batch.map((c) => c.id);
+    const request: LlmRequest = {
+      model: this.settings.model,
+      system: SYSTEM_PROMPT,
+      user: JSON.stringify({ devices: batch }),
+      maxTokens: Math.min(MAX_TOKENS_CAP, 200 + TOKENS_PER_DEVICE * batch.length),
+    };
 
     let completion: LlmCompletion;
     try {
-      this.usage.calls++;
-      completion = await this.client.complete(request);
+      completion = await withRetry(() => this.client.complete(request), {
+        retries: this.settings.maxRetries,
+        baseDelayMs: this.settings.retryBaseDelayMs,
+        maxDelayMs: RETRY_MAX_DELAY_MS,
+        onRetry: (e, attempt, delayMs) => {
+          this.usage.retries++;
+          this.logger.warn(
+            `LLM call failed (${(e as Error).message}), retry ${attempt}/${this.settings.maxRetries} in ${Math.round(delayMs)}ms`,
+          );
+        },
+      });
     } catch (e) {
-      this.logger.warn(`LLM call failed: ${(e as Error).message}`);
-      return { status: 'unavailable', reason: `LLM call failed: ${(e as Error).message}` };
+      const reason = `LLM call failed: ${(e as Error).message}`;
+      this.logger.warn(`${reason} (${ids.length} device(s) left unknown)`);
+      return { ok: false, ids, reason };
     }
+    this.usage.calls++;
     this.usage.inputTokens += completion.inputTokens;
     this.usage.outputTokens += completion.outputTokens;
 
-    const outcome = this.toOutcome(completion.text, ids);
-    // Only cache answers we could read, so a garbled response is retried next run.
-    if (outcome.status === 'ok') await this.safeCacheSet(key, completion.text);
-    return outcome;
+    const v = validateLlmResponse(completion.text, ids);
+    for (const r of v.rejected) this.logger.warn(`LLM answer rejected${r.id ? ` for ${r.id}` : ''}: ${r.reason}`);
+    if (!v.wellFormed) {
+      return { ok: false, ids, reason: `LLM answer unusable: ${v.rejected[0]?.reason ?? ''}` };
+    }
+    // Only validated verdicts are cached, so a rejected or missing device is asked again next run.
+    await Promise.all([...v.verdicts].map(([id, verdict]) => this.safeCacheSet(keys.get(id)!, JSON.stringify(verdict))));
+    return { ok: true, verdicts: v.verdicts, rejected: v.rejected };
   }
 
-  private toOutcome(text: string, ids: string[]): LlmOutcome {
-    const v = validateLlmResponse(text, ids);
-    for (const r of v.rejected) this.logger.warn(`LLM answer rejected${r.id ? ` for ${r.id}` : ''}: ${r.reason}`);
-    if (!v.wellFormed) return { status: 'unavailable', reason: `LLM answer unusable: ${v.rejected[0]?.reason ?? ''}` };
-    return { status: 'ok', verdicts: v.verdicts, rejected: v.rejected };
+  /** A cached verdict goes through validation again: the cache never bypasses the policy. */
+  private async cachedVerdict(key: string, id: string): Promise<LlmVerdict | undefined> {
+    const raw = await this.safeCacheGet(key);
+    if (raw === undefined) return undefined;
+    return validateLlmResponse(`[${raw}]`, [id]).verdicts.get(id);
   }
 
   private async safeCacheGet(key: string): Promise<string | undefined> {
@@ -136,6 +217,14 @@ export class LlmClassifier implements DeviceClassifier {
   private async safeCacheSet(key: string, value: string): Promise<void> {
     try {
       await this.cache.set(key, value);
+    } catch (e) {
+      this.logger.warn(`LLM cache write failed: ${(e as Error).message}`);
+    }
+  }
+
+  private async safeFlush(): Promise<void> {
+    try {
+      await this.cache.flush();
     } catch (e) {
       this.logger.warn(`LLM cache write failed: ${(e as Error).message}`);
     }

@@ -8,6 +8,9 @@ export type Config = {
   anthropicApiKey?: string;
   llmModel: string;
   llmEnabled: boolean;
+  llmConcurrency: number;
+  llmBatchSize: number;
+  llmMaxRetries: number;
 };
 
 const DEFAULT_MODEL = 'claude-haiku-5-5';
@@ -15,6 +18,12 @@ const DEFAULT_MODEL = 'claude-haiku-5-5';
 function parseBool(value: string | undefined, fallback: boolean): boolean {
   if (value === undefined || value === '') return fallback;
   return !['false', '0', 'no', 'off'].includes(value.trim().toLowerCase());
+}
+
+function parseCount(value: string | undefined, fallback: number, min: number): number {
+  if (value === undefined || value.trim() === '') return fallback;
+  const n = Number(value);
+  return Number.isInteger(n) && n >= min ? n : fallback;
 }
 
 /** Env vars first, CLI flags override. */
@@ -43,5 +52,8 @@ export function loadConfig(
     anthropicApiKey: env.ANTHROPIC_API_KEY || undefined,
     llmModel: values.model ?? env.LLM_MODEL ?? DEFAULT_MODEL,
     llmEnabled,
+    llmConcurrency: parseCount(env.LLM_CONCURRENCY, 4, 1),
+    llmBatchSize: parseCount(env.LLM_BATCH_SIZE, 25, 1),
+    llmMaxRetries: parseCount(env.LLM_MAX_RETRIES, 4, 0),
   };
 }

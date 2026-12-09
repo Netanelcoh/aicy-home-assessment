@@ -6,7 +6,8 @@ export class AnthropicLlmClient implements LlmClient {
   private readonly sdk: Anthropic;
 
   constructor(apiKey: string) {
-    this.sdk = new Anthropic({ apiKey, maxRetries: 2, timeout: 60_000 });
+    // Retries are done (and counted) by LlmClassifier, not hidden inside the SDK.
+    this.sdk = new Anthropic({ apiKey, maxRetries: 0, timeout: 60_000 });
   }
 
   async complete(request: LlmRequest): Promise<LlmCompletion> {

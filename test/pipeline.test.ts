@@ -45,7 +45,7 @@ describe('runPipeline', () => {
 
     const llm = new DisabledLlmClassifier('m', 'test');
     const result = await runPipeline(
-      { scansDir, outputDir, cacheDir: path.join(root, '.cache'), llmModel: 'm', llmEnabled: false },
+      { scansDir, outputDir, cacheDir: path.join(root, '.cache'), llmModel: 'm', llmEnabled: false, llmConcurrency: 4, llmBatchSize: 25, llmMaxRetries: 4 },
       { llm, logger: silentLogger, now: () => new Date('2026-12-09T00:00:00Z') },
     );
 

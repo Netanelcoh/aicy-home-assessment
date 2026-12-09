@@ -94,6 +94,7 @@ export type LlmUsage = {
   model: string;
   calls: number;
   cachedHits: number;
+  retries: number;
   inputTokens: number;
   outputTokens: number;
 };
