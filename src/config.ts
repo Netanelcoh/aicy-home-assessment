@@ -53,7 +53,7 @@ export function loadConfig(
     llmModel: values.model ?? env.LLM_MODEL ?? DEFAULT_MODEL,
     llmEnabled,
     llmConcurrency: parseCount(env.LLM_CONCURRENCY, 4, 1),
-    llmBatchSize: parseCount(env.LLM_BATCH_SIZE, 25, 1),
+    llmBatchSize: parseCount(env.LLM_BATCH_SIZE, 15, 1),
     llmMaxRetries: parseCount(env.LLM_MAX_RETRIES, 4, 0),
   };
 }

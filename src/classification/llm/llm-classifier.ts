@@ -7,7 +7,13 @@ import { chunk, mapWithConcurrency } from './concurrency.js';
 import { withRetry } from './retry.js';
 
 export type LlmRequest = { model: string; system: string; user: string; maxTokens: number };
-export type LlmCompletion = { text: string; inputTokens: number; outputTokens: number };
+export type LlmCompletion = {
+  text: string;
+  inputTokens: number;
+  outputTokens: number;
+  /** 'max_tokens' means the answer was cut off. */
+  stopReason?: string;
+};
 
 /** The only thing the classifier needs from a model provider. Tests pass a fake. */
 export type LlmClient = { complete(request: LlmRequest): Promise<LlmCompletion> };
@@ -46,13 +52,17 @@ export type LlmClassifierConfig = {
   retryBaseDelayMs?: number;
 };
 
-export const LLM_DEFAULTS = { concurrency: 4, batchSize: 25, maxRetries: 4, retryBaseDelayMs: 1000 } as const;
+export const LLM_DEFAULTS = { concurrency: 4, batchSize: 15, maxRetries: 4, retryBaseDelayMs: 1000 } as const;
 const RETRY_MAX_DELAY_MS = 30_000;
 /** Bump when the cached value format changes. */
 const CACHE_VERSION = 1;
 
-const TOKENS_PER_DEVICE = 160;
+// A verdict with a few evidence strings is ~150-250 tokens; leave plenty of room so the
+// JSON array is never cut off. 15 devices x 400 + 512 fits under the cap.
+const TOKENS_BASE = 512;
+const TOKENS_PER_DEVICE = 400;
 const MAX_TOKENS_CAP = 8000;
+const RAW_SNIPPET_CHARS = 500;
 
 export const SYSTEM_PROMPT = `You classify network devices found by nmap scans.
 Allowed types: ${DEVICE_TYPES.join(', ')}.
@@ -163,7 +173,7 @@ export class LlmClassifier implements DeviceClassifier {
       model: this.settings.model,
       system: SYSTEM_PROMPT,
       user: JSON.stringify({ devices: batch }),
-      maxTokens: Math.min(MAX_TOKENS_CAP, 200 + TOKENS_PER_DEVICE * batch.length),
+      maxTokens: Math.min(MAX_TOKENS_CAP, TOKENS_BASE + TOKENS_PER_DEVICE * batch.length),
     };
 
     let completion: LlmCompletion;
@@ -188,10 +198,28 @@ export class LlmClassifier implements DeviceClassifier {
     this.usage.inputTokens += completion.inputTokens;
     this.usage.outputTokens += completion.outputTokens;
 
+    const truncated = completion.stopReason === 'max_tokens';
+    if (truncated) {
+      this.logger.warn(
+        `LLM answer truncated at ${completion.outputTokens} output tokens (max_tokens ${request.maxTokens}, ${ids.length} device(s)); keeping only complete items`,
+      );
+    }
+
     const v = validateLlmResponse(completion.text, ids);
     for (const r of v.rejected) this.logger.warn(`LLM answer rejected${r.id ? ` for ${r.id}` : ''}: ${r.reason}`);
     if (!v.wellFormed) {
-      return { ok: false, ids, reason: `LLM answer unusable: ${v.rejected[0]?.reason ?? ''}` };
+      this.logger.info(`LLM raw answer (first ${RAW_SNIPPET_CHARS} chars): ${completion.text.slice(0, RAW_SNIPPET_CHARS)}`);
+      const reason = truncated
+        ? 'LLM answer unusable: truncated (max_tokens) before any complete item'
+        : `LLM answer unusable: ${v.rejected[0]?.reason ?? ''}`;
+      return { ok: false, ids, reason };
+    }
+    if (truncated) {
+      for (const id of ids) {
+        if (!v.verdicts.has(id) && !v.rejected.some((r) => r.id === id)) {
+          v.rejected.push({ id, reason: 'LLM answer truncated (max_tokens) before this device' });
+        }
+      }
     }
     // Only validated verdicts are cached, so a rejected or missing device is asked again next run.
     await Promise.all([...v.verdicts].map(([id, verdict]) => this.safeCacheSet(keys.get(id)!, JSON.stringify(verdict))));

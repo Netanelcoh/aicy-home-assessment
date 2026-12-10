@@ -29,7 +29,38 @@ function extractJson(text: string): string {
   return start >= 0 && end > start ? unfenced.slice(start, end + 1) : unfenced;
 }
 
-const isDeviceType = (t: string): t is DeviceType => (DEVICE_TYPES as readonly string[]).includes(t);
+/**
+ * For an answer cut off mid-array: keep the top-level items that were closed and drop the
+ * rest. Returns undefined when no item is complete.
+ */
+export function salvageTruncatedArray(text: string): string | undefined {
+  const unfenced = text.replace(/```(?:json)?/gi, '');
+  const start = unfenced.indexOf('[');
+  if (start < 0) return undefined;
+  let depth = 0;
+  let inString = false;
+  let escaped = false;
+  let lastItemEnd = -1;
+  for (let i = start; i < unfenced.length; i++) {
+    const ch = unfenced[i];
+    if (inString) {
+      if (escaped) escaped = false;
+      else if (ch === '\\') escaped = true;
+      else if (ch === '"') inString = false;
+      continue;
+    }
+    if (ch === '"') inString = true;
+    else if (ch === '[' || ch === '{') depth++;
+    else if (ch === ']' || ch === '}') {
+      depth--;
+      if (ch === '}' && depth === 1) lastItemEnd = i;
+      if (depth === 0) break;
+    }
+  }
+  return lastItemEnd < 0 ? undefined : `${unfenced.slice(start, lastItemEnd + 1)}]`;
+}
+
+const isDeviceType =(t: string): t is DeviceType => (DEVICE_TYPES as readonly string[]).includes(t);
 
 /**
  * Pure: validate the model's answer item by item. A bad item is dropped (that device
@@ -43,7 +74,14 @@ export function validateLlmResponse(text: string, expectedIds: readonly string[]
   try {
     raw = JSON.parse(extractJson(text));
   } catch {
-    return { verdicts, rejected: [{ reason: 'response is not valid JSON' }], wellFormed: false };
+    const salvaged = salvageTruncatedArray(text);
+    try {
+      if (salvaged === undefined) throw new Error('nothing to salvage');
+      raw = JSON.parse(salvaged);
+      rejected.push({ reason: 'response was cut off; incomplete items dropped' });
+    } catch {
+      return { verdicts, rejected: [{ reason: 'response is not valid JSON' }], wellFormed: false };
+    }
   }
   if (!Array.isArray(raw)) {
     return { verdicts, rejected: [{ reason: 'response is not a JSON array' }], wellFormed: false };

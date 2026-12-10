@@ -45,6 +45,21 @@ describe('validateLlmResponse', () => {
     ]);
   });
 
+  it('salvages the complete items of a truncated answer', () => {
+    const r = validateLlmResponse(
+      '```json\n[{"id":"a","type":"iot","confidence":0.7,"evidence":["open_ports: 8008 [x] {y}"]},{"id":"b","type":"printer","confidence":0.7,"evidence":["open_po',
+      ids,
+    );
+    expect(r.wellFormed).toBe(true);
+    expect([...r.verdicts.keys()]).toEqual(['a']);
+    expect(r.rejected.map((x) => x.reason)).toEqual(['response was cut off; incomplete items dropped']);
+  });
+
+  it('rejects a truncated answer with no complete item', () => {
+    const r = validateLlmResponse('[{"id":"a","type":"iot","confidence":0.7,"evid', ids);
+    expect(r.wellFormed).toBe(false);
+  });
+
   it('turns low confidence into unknown', () => {
     const r = validateLlmResponse('[{"id":"a","type":"camera","confidence":0.4,"evidence":["x"]}]', ids);
     expect(r.verdicts.get('a')?.type).toBe('unknown');
@@ -92,6 +107,34 @@ describe('LlmClassifier', () => {
     const c = new DisabledLlmClassifier('m', '--no-llm');
     expect(await c.classify([candidate('x')])).toEqual({ status: 'unavailable', reason: '--no-llm' });
     expect(c.usage).toEqual({ model: 'm', calls: 0, cachedHits: 0, retries: 0, inputTokens: 0, outputTokens: 0 });
+  });
+
+  it('keeps complete items of a max_tokens-truncated answer and names truncation for the rest', async () => {
+    const client: LlmClient = {
+      complete: async () => ({
+        text: '[{"id":"x","type":"iot","confidence":0.7,"evidence":["open_ports: 8008"]},{"id":"y","type":"iot","conf',
+        inputTokens: 100,
+        outputTokens: 912,
+        stopReason: 'max_tokens',
+      }),
+    };
+    const c = new LlmClassifier(client, new MemoryLlmCache(), { model: 'm' }, silentLogger);
+    const r = await c.classify([candidate('x'), candidate('y')]);
+    expect(r.status).toBe('ok');
+    if (r.status !== 'ok') return;
+    expect([...r.verdicts.keys()]).toEqual(['x']);
+    expect(r.rejected).toContainEqual({ id: 'y', reason: 'LLM answer truncated (max_tokens) before this device' });
+  });
+
+  it('reports truncation as the reason when nothing complete came back', async () => {
+    const client: LlmClient = {
+      complete: async () => ({ text: '[{"id":"x","ty', inputTokens: 100, outputTokens: 912, stopReason: 'max_tokens' }),
+    };
+    const c = new LlmClassifier(client, new MemoryLlmCache(), { model: 'm' }, silentLogger);
+    expect(await c.classify([candidate('x')])).toEqual({
+      status: 'unavailable',
+      reason: 'LLM answer unusable: truncated (max_tokens) before any complete item',
+    });
   });
 
   it('survives an API error and does not cache it', async () => {

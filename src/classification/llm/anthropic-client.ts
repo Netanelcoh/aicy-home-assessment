@@ -24,6 +24,7 @@ export class AnthropicLlmClient implements LlmClient {
       text,
       inputTokens: response.usage.input_tokens,
       outputTokens: response.usage.output_tokens,
+      stopReason: response.stop_reason ?? undefined,
     };
   }
 }
