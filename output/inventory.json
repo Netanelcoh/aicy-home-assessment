@@ -1,0 +1,3016 @@
+{
+  "meta": {
+    "generated_at": "2026-12-10T08:39:30.552Z",
+    "scans": [
+      {
+        "file": "scan-2026-11-02.xml",
+        "status": "ok",
+        "reason": null,
+        "duplicate_of": null,
+        "hosts": 34,
+        "warnings": []
+      },
+      {
+        "file": "scan-2026-11-03.xml",
+        "status": "duplicate",
+        "reason": null,
+        "duplicate_of": "scan-2026-11-02.xml",
+        "hosts": 34,
+        "warnings": []
+      },
+      {
+        "file": "scan-2026-11-04-rerun.xml",
+        "status": "skipped",
+        "reason": "invalid XML at line 2796: Attributes for 'port' have open quote.",
+        "duplicate_of": null,
+        "hosts": 0,
+        "warnings": []
+      },
+      {
+        "file": "scan-2026-11-04.xml",
+        "status": "ok",
+        "reason": null,
+        "duplicate_of": null,
+        "hosts": 32,
+        "warnings": []
+      },
+      {
+        "file": "scan-2026-11-05.xml",
+        "status": "ok",
+        "reason": null,
+        "duplicate_of": null,
+        "hosts": 34,
+        "warnings": []
+      },
+      {
+        "file": "scan-2026-11-06.xml",
+        "status": "ok",
+        "reason": null,
+        "duplicate_of": null,
+        "hosts": 34,
+        "warnings": []
+      },
+      {
+        "file": "scan-2026-11-07.xml",
+        "status": "duplicate",
+        "reason": null,
+        "duplicate_of": "scan-2026-11-06.xml",
+        "hosts": 34,
+        "warnings": []
+      }
+    ],
+    "ignored_files": [],
+    "llm": {
+      "model": "claude-haiku-5-5",
+      "calls": 0,
+      "cached_hits": 7,
+      "retries": 0,
+      "input_tokens": 0,
+      "output_tokens": 0
+    }
+  },
+  "devices": [
+    {
+      "id": "mac-00090fa12201",
+      "type": "router",
+      "confidence": 0.9,
+      "classified_by": "rules",
+      "evidence": [
+        {
+          "signal": "vendor-fortinet",
+          "description": "MAC vendor Fortinet (firewall): MAC vendor Fortinet",
+          "supports": "router",
+          "weight": 0.5
+        },
+        {
+          "signal": "host-router",
+          "description": "hostname starts with gw, fw or router: hostname gw",
+          "supports": "router",
+          "weight": 0.4
+        }
+      ],
+      "sightings": [
+        {
+          "scan": "scan-2026-11-02.xml",
+          "ip": "10.20.0.1",
+          "mac": "00:09:0F:A1:22:01",
+          "hostname": "gw"
+        },
+        {
+          "scan": "scan-2026-11-03.xml",
+          "ip": "10.20.0.1",
+          "mac": "00:09:0F:A1:22:01",
+          "hostname": "gw"
+        },
+        {
+          "scan": "scan-2026-11-04.xml",
+          "ip": "10.20.0.1",
+          "mac": "00:09:0F:A1:22:01",
+          "hostname": "gw"
+        },
+        {
+          "scan": "scan-2026-11-05.xml",
+          "ip": "10.20.0.1",
+          "mac": "00:09:0F:A1:22:01",
+          "hostname": "gw"
+        },
+        {
+          "scan": "scan-2026-11-06.xml",
+          "ip": "10.20.0.1",
+          "mac": "00:09:0F:A1:22:01",
+          "hostname": "gw"
+        },
+        {
+          "scan": "scan-2026-11-07.xml",
+          "ip": "10.20.0.1",
+          "mac": "00:09:0F:A1:22:01",
+          "hostname": "gw"
+        }
+      ],
+      "macs": [
+        "00:09:0F:A1:22:01"
+      ],
+      "hostnames": [
+        "gw"
+      ],
+      "first_seen": "2026-11-02T02:00:00.000Z",
+      "last_seen": "2026-11-07T02:00:00.000Z",
+      "is_virtual": false,
+      "flags": [],
+      "merge_notes": [
+        "new device (new MAC): first seen in scan-2026-11-02.xml at 10.20.0.1 (MAC 00:09:0F:A1:22:01), hostname gw",
+        "seen in scan-2026-11-03.xml at 10.20.0.1 (MAC 00:09:0F:A1:22:01), hostname gw: MAC match",
+        "seen in scan-2026-11-04.xml at 10.20.0.1 (MAC 00:09:0F:A1:22:01), hostname gw: MAC match",
+        "seen in scan-2026-11-05.xml at 10.20.0.1 (MAC 00:09:0F:A1:22:01), hostname gw: MAC match",
+        "seen in scan-2026-11-06.xml at 10.20.0.1 (MAC 00:09:0F:A1:22:01), hostname gw: MAC match",
+        "seen in scan-2026-11-07.xml at 10.20.0.1 (MAC 00:09:0F:A1:22:01), hostname gw: MAC match"
+      ],
+      "open_ports_last": [],
+      "os_last": null
+    },
+    {
+      "id": "mac-001ebd4c1002",
+      "type": "switch",
+      "confidence": 0.95,
+      "classified_by": "rules",
+      "evidence": [
+        {
+          "signal": "probe-devicetype",
+          "description": "a conf=10 service probe reports a device type: port 23 probe: devicetype \"switch\"",
+          "supports": "switch",
+          "weight": 0.5
+        },
+        {
+          "signal": "os-class",
+          "description": "reliable OS fingerprint class: OS class \"switch\" (Cisco IOS 15.2)",
+          "supports": "switch",
+          "weight": 0.3
+        },
+        {
+          "signal": "host-switch",
+          "description": "hostname starts with sw-: hostname sw-core-01",
+          "supports": "switch",
+          "weight": 0.4
+        }
+      ],
+      "sightings": [
+        {
+          "scan": "scan-2026-11-02.xml",
+          "ip": "10.20.0.2",
+          "mac": "00:1E:BD:4C:10:02",
+          "hostname": "sw-core-01"
+        },
+        {
+          "scan": "scan-2026-11-03.xml",
+          "ip": "10.20.0.2",
+          "mac": "00:1E:BD:4C:10:02",
+          "hostname": "sw-core-01"
+        },
+        {
+          "scan": "scan-2026-11-04.xml",
+          "ip": "10.20.0.2",
+          "mac": "00:1E:BD:4C:10:02",
+          "hostname": "sw-core-01"
+        },
+        {
+          "scan": "scan-2026-11-05.xml",
+          "ip": "10.20.0.2",
+          "mac": "00:1E:BD:4C:10:02",
+          "hostname": "sw-core-01"
+        },
+        {
+          "scan": "scan-2026-11-06.xml",
+          "ip": "10.20.0.2",
+          "mac": "00:1E:BD:4C:10:02",
+          "hostname": "sw-core-01"
+        },
+        {
+          "scan": "scan-2026-11-07.xml",
+          "ip": "10.20.0.2",
+          "mac": "00:1E:BD:4C:10:02",
+          "hostname": "sw-core-01"
+        }
+      ],
+      "macs": [
+        "00:1E:BD:4C:10:02"
+      ],
+      "hostnames": [
+        "sw-core-01"
+      ],
+      "first_seen": "2026-11-02T02:00:00.000Z",
+      "last_seen": "2026-11-07T02:00:00.000Z",
+      "is_virtual": false,
+      "flags": [],
+      "merge_notes": [
+        "new device (new MAC): first seen in scan-2026-11-02.xml at 10.20.0.2 (MAC 00:1E:BD:4C:10:02), hostname sw-core-01",
+        "seen in scan-2026-11-03.xml at 10.20.0.2 (MAC 00:1E:BD:4C:10:02), hostname sw-core-01: MAC match",
+        "seen in scan-2026-11-04.xml at 10.20.0.2 (MAC 00:1E:BD:4C:10:02), hostname sw-core-01: MAC match",
+        "seen in scan-2026-11-05.xml at 10.20.0.2 (MAC 00:1E:BD:4C:10:02), hostname sw-core-01: MAC match",
+        "seen in scan-2026-11-06.xml at 10.20.0.2 (MAC 00:1E:BD:4C:10:02), hostname sw-core-01: MAC match",
+        "seen in scan-2026-11-07.xml at 10.20.0.2 (MAC 00:1E:BD:4C:10:02), hostname sw-core-01: MAC match"
+      ],
+      "open_ports_last": [
+        22,
+        23,
+        80
+      ],
+      "os_last": "Cisco IOS 15.2"
+    },
+    {
+      "id": "mac-94b40f627d03",
+      "type": "switch",
+      "confidence": 0.95,
+      "classified_by": "rules",
+      "evidence": [
+        {
+          "signal": "probe-devicetype",
+          "description": "a conf=10 service probe reports a device type: port 80 probe: devicetype \"switch\"",
+          "supports": "switch",
+          "weight": 0.5
+        },
+        {
+          "signal": "os-class",
+          "description": "reliable OS fingerprint class: OS class \"switch\" (HP ProCurve 2920 switch)",
+          "supports": "switch",
+          "weight": 0.3
+        },
+        {
+          "signal": "vendor-aruba",
+          "description": "MAC vendor Aruba: MAC vendor Aruba, a Hewlett Packard Enterprise Company",
+          "supports": "switch",
+          "weight": 0.3
+        }
+      ],
+      "sightings": [
+        {
+          "scan": "scan-2026-11-02.xml",
+          "ip": "10.20.0.3",
+          "mac": "94:B4:0F:62:7D:03"
+        },
+        {
+          "scan": "scan-2026-11-03.xml",
+          "ip": "10.20.0.3",
+          "mac": "94:B4:0F:62:7D:03"
+        },
+        {
+          "scan": "scan-2026-11-04.xml",
+          "ip": "10.20.0.3",
+          "mac": "94:B4:0F:62:7D:03"
+        },
+        {
+          "scan": "scan-2026-11-05.xml",
+          "ip": "10.20.0.3",
+          "mac": "94:B4:0F:62:7D:03"
+        },
+        {
+          "scan": "scan-2026-11-06.xml",
+          "ip": "10.20.0.3",
+          "mac": "94:B4:0F:62:7D:03"
+        },
+        {
+          "scan": "scan-2026-11-07.xml",
+          "ip": "10.20.0.3",
+          "mac": "94:B4:0F:62:7D:03"
+        }
+      ],
+      "macs": [
+        "94:B4:0F:62:7D:03"
+      ],
+      "hostnames": [],
+      "first_seen": "2026-11-02T02:00:00.000Z",
+      "last_seen": "2026-11-07T02:00:00.000Z",
+      "is_virtual": false,
+      "flags": [],
+      "merge_notes": [
+        "new device (new MAC): first seen in scan-2026-11-02.xml at 10.20.0.3 (MAC 94:B4:0F:62:7D:03)",
+        "seen in scan-2026-11-03.xml at 10.20.0.3 (MAC 94:B4:0F:62:7D:03): MAC match",
+        "seen in scan-2026-11-04.xml at 10.20.0.3 (MAC 94:B4:0F:62:7D:03): MAC match",
+        "seen in scan-2026-11-05.xml at 10.20.0.3 (MAC 94:B4:0F:62:7D:03): MAC match",
+        "seen in scan-2026-11-06.xml at 10.20.0.3 (MAC 94:B4:0F:62:7D:03): MAC match",
+        "seen in scan-2026-11-07.xml at 10.20.0.3 (MAC 94:B4:0F:62:7D:03): MAC match"
+      ],
+      "open_ports_last": [
+        22,
+        23,
+        80
+      ],
+      "os_last": "HP ProCurve 2920 switch"
+    },
+    {
+      "id": "mac-0050569a1010",
+      "type": "server",
+      "confidence": 0.95,
+      "classified_by": "rules",
+      "evidence": [
+        {
+          "signal": "os-windows-server",
+          "description": "reliable OS is Windows Server: OS Microsoft Windows Server 2019",
+          "supports": "server",
+          "weight": 0.4
+        },
+        {
+          "signal": "port-dc",
+          "description": "88 (Kerberos) and 389 (LDAP) open: domain controller: open: 88, 389",
+          "supports": "server",
+          "weight": 0.5
+        },
+        {
+          "signal": "vendor-vm",
+          "description": "MAC vendor VMware (virtual machine): MAC vendor VMware",
+          "supports": "server",
+          "weight": 0.3
+        },
+        {
+          "signal": "host-server",
+          "description": "hostname dc/fs/web/db/ns/srv/esx/nas + digits: hostname dc01",
+          "supports": "server",
+          "weight": 0.4
+        }
+      ],
+      "sightings": [
+        {
+          "scan": "scan-2026-11-02.xml",
+          "ip": "10.20.0.10",
+          "mac": "00:50:56:9A:10:10",
+          "hostname": "dc01"
+        },
+        {
+          "scan": "scan-2026-11-03.xml",
+          "ip": "10.20.0.10",
+          "mac": "00:50:56:9A:10:10",
+          "hostname": "dc01"
+        },
+        {
+          "scan": "scan-2026-11-04.xml",
+          "ip": "10.20.0.10",
+          "mac": "00:50:56:9A:10:10",
+          "hostname": "dc01"
+        },
+        {
+          "scan": "scan-2026-11-05.xml",
+          "ip": "10.20.0.10",
+          "mac": "00:50:56:9A:10:10",
+          "hostname": "dc01"
+        },
+        {
+          "scan": "scan-2026-11-06.xml",
+          "ip": "10.20.0.10",
+          "mac": "00:50:56:9A:10:10",
+          "hostname": "dc01"
+        },
+        {
+          "scan": "scan-2026-11-07.xml",
+          "ip": "10.20.0.10",
+          "mac": "00:50:56:9A:10:10",
+          "hostname": "dc01"
+        }
+      ],
+      "macs": [
+        "00:50:56:9A:10:10"
+      ],
+      "hostnames": [
+        "dc01"
+      ],
+      "first_seen": "2026-11-02T02:00:00.000Z",
+      "last_seen": "2026-11-07T02:00:00.000Z",
+      "is_virtual": true,
+      "flags": [],
+      "merge_notes": [
+        "new device (new MAC): first seen in scan-2026-11-02.xml at 10.20.0.10 (MAC 00:50:56:9A:10:10), hostname dc01",
+        "seen in scan-2026-11-03.xml at 10.20.0.10 (MAC 00:50:56:9A:10:10), hostname dc01: MAC match",
+        "seen in scan-2026-11-04.xml at 10.20.0.10 (MAC 00:50:56:9A:10:10), hostname dc01: MAC match",
+        "seen in scan-2026-11-05.xml at 10.20.0.10 (MAC 00:50:56:9A:10:10), hostname dc01: MAC match",
+        "seen in scan-2026-11-06.xml at 10.20.0.10 (MAC 00:50:56:9A:10:10), hostname dc01: MAC match",
+        "seen in scan-2026-11-07.xml at 10.20.0.10 (MAC 00:50:56:9A:10:10), hostname dc01: MAC match"
+      ],
+      "open_ports_last": [
+        53,
+        88,
+        135,
+        139,
+        389,
+        445,
+        464,
+        593,
+        636,
+        3268,
+        3269,
+        3389
+      ],
+      "os_last": "Microsoft Windows Server 2019"
+    },
+    {
+      "id": "mac-0050569a1111",
+      "type": "server",
+      "confidence": 0.95,
+      "classified_by": "rules",
+      "evidence": [
+        {
+          "signal": "os-windows-server",
+          "description": "reliable OS is Windows Server: OS Microsoft Windows Server 2016",
+          "supports": "server",
+          "weight": 0.4
+        },
+        {
+          "signal": "vendor-vm",
+          "description": "MAC vendor VMware (virtual machine): MAC vendor VMware",
+          "supports": "server",
+          "weight": 0.3
+        },
+        {
+          "signal": "host-server",
+          "description": "hostname dc/fs/web/db/ns/srv/esx/nas + digits: hostname fs01",
+          "supports": "server",
+          "weight": 0.4
+        }
+      ],
+      "sightings": [
+        {
+          "scan": "scan-2026-11-02.xml",
+          "ip": "10.20.0.11",
+          "mac": "00:50:56:9A:11:11",
+          "hostname": "fs01"
+        },
+        {
+          "scan": "scan-2026-11-03.xml",
+          "ip": "10.20.0.11",
+          "mac": "00:50:56:9A:11:11",
+          "hostname": "fs01"
+        },
+        {
+          "scan": "scan-2026-11-04.xml",
+          "ip": "10.20.0.11",
+          "mac": "00:50:56:9A:11:11",
+          "hostname": "fs01"
+        },
+        {
+          "scan": "scan-2026-11-05.xml",
+          "ip": "10.20.0.11",
+          "mac": "00:50:56:9A:11:11",
+          "hostname": "fs01"
+        },
+        {
+          "scan": "scan-2026-11-06.xml",
+          "ip": "10.20.0.11",
+          "mac": "00:50:56:9A:11:11",
+          "hostname": "fs01"
+        },
+        {
+          "scan": "scan-2026-11-07.xml",
+          "ip": "10.20.0.11",
+          "mac": "00:50:56:9A:11:11",
+          "hostname": "fs01"
+        }
+      ],
+      "macs": [
+        "00:50:56:9A:11:11"
+      ],
+      "hostnames": [
+        "fs01"
+      ],
+      "first_seen": "2026-11-02T02:00:00.000Z",
+      "last_seen": "2026-11-07T02:00:00.000Z",
+      "is_virtual": true,
+      "flags": [],
+      "merge_notes": [
+        "new device (new MAC): first seen in scan-2026-11-02.xml at 10.20.0.11 (MAC 00:50:56:9A:11:11), hostname fs01",
+        "seen in scan-2026-11-03.xml at 10.20.0.11 (MAC 00:50:56:9A:11:11), hostname fs01: MAC match",
+        "seen in scan-2026-11-04.xml at 10.20.0.11 (MAC 00:50:56:9A:11:11), hostname fs01: MAC match",
+        "seen in scan-2026-11-05.xml at 10.20.0.11 (MAC 00:50:56:9A:11:11), hostname fs01: MAC match",
+        "seen in scan-2026-11-06.xml at 10.20.0.11 (MAC 00:50:56:9A:11:11), hostname fs01: MAC match",
+        "seen in scan-2026-11-07.xml at 10.20.0.11 (MAC 00:50:56:9A:11:11), hostname fs01: MAC match"
+      ],
+      "open_ports_last": [
+        135,
+        139,
+        445,
+        3389,
+        5985
+      ],
+      "os_last": "Microsoft Windows Server 2016"
+    },
+    {
+      "id": "mac-0050569a1212",
+      "type": "server",
+      "confidence": 0.7,
+      "classified_by": "rules",
+      "evidence": [
+        {
+          "signal": "vendor-vm",
+          "description": "MAC vendor VMware (virtual machine): MAC vendor VMware",
+          "supports": "server",
+          "weight": 0.3
+        },
+        {
+          "signal": "host-server",
+          "description": "hostname dc/fs/web/db/ns/srv/esx/nas + digits: hostname web01",
+          "supports": "server",
+          "weight": 0.4
+        }
+      ],
+      "sightings": [
+        {
+          "scan": "scan-2026-11-02.xml",
+          "ip": "10.20.0.12",
+          "mac": "00:50:56:9A:12:12",
+          "hostname": "web01"
+        },
+        {
+          "scan": "scan-2026-11-03.xml",
+          "ip": "10.20.0.12",
+          "mac": "00:50:56:9A:12:12",
+          "hostname": "web01"
+        },
+        {
+          "scan": "scan-2026-11-04.xml",
+          "ip": "10.20.0.12",
+          "mac": "00:50:56:9A:12:12",
+          "hostname": "web01"
+        },
+        {
+          "scan": "scan-2026-11-05.xml",
+          "ip": "10.20.0.12",
+          "mac": "00:50:56:9A:12:12",
+          "hostname": "web01"
+        },
+        {
+          "scan": "scan-2026-11-06.xml",
+          "ip": "10.20.0.12",
+          "mac": "00:50:56:9A:12:12",
+          "hostname": "web01"
+        },
+        {
+          "scan": "scan-2026-11-07.xml",
+          "ip": "10.20.0.12",
+          "mac": "00:50:56:9A:12:12",
+          "hostname": "web01"
+        }
+      ],
+      "macs": [
+        "00:50:56:9A:12:12"
+      ],
+      "hostnames": [
+        "web01"
+      ],
+      "first_seen": "2026-11-02T02:00:00.000Z",
+      "last_seen": "2026-11-07T02:00:00.000Z",
+      "is_virtual": true,
+      "flags": [],
+      "merge_notes": [
+        "new device (new MAC): first seen in scan-2026-11-02.xml at 10.20.0.12 (MAC 00:50:56:9A:12:12), hostname web01",
+        "seen in scan-2026-11-03.xml at 10.20.0.12 (MAC 00:50:56:9A:12:12), hostname web01: MAC match",
+        "seen in scan-2026-11-04.xml at 10.20.0.12 (MAC 00:50:56:9A:12:12), hostname web01: MAC match",
+        "seen in scan-2026-11-05.xml at 10.20.0.12 (MAC 00:50:56:9A:12:12), hostname web01: MAC match",
+        "seen in scan-2026-11-06.xml at 10.20.0.12 (MAC 00:50:56:9A:12:12), hostname web01: MAC match",
+        "seen in scan-2026-11-07.xml at 10.20.0.12 (MAC 00:50:56:9A:12:12), hostname web01: MAC match"
+      ],
+      "open_ports_last": [
+        22,
+        80,
+        443
+      ],
+      "os_last": "Linux 6.1 - 6.8"
+    },
+    {
+      "id": "mac-0050569a1313",
+      "type": "server",
+      "confidence": 0.95,
+      "classified_by": "rules",
+      "evidence": [
+        {
+          "signal": "port-database",
+          "description": "5432, 3306 or 1433 open (database): open: 5432",
+          "supports": "server",
+          "weight": 0.3
+        },
+        {
+          "signal": "vendor-vm",
+          "description": "MAC vendor VMware (virtual machine): MAC vendor VMware",
+          "supports": "server",
+          "weight": 0.3
+        },
+        {
+          "signal": "host-server",
+          "description": "hostname dc/fs/web/db/ns/srv/esx/nas + digits: hostname db01",
+          "supports": "server",
+          "weight": 0.4
+        }
+      ],
+      "sightings": [
+        {
+          "scan": "scan-2026-11-02.xml",
+          "ip": "10.20.0.13",
+          "mac": "00:50:56:9A:13:13",
+          "hostname": "db01"
+        },
+        {
+          "scan": "scan-2026-11-03.xml",
+          "ip": "10.20.0.13",
+          "mac": "00:50:56:9A:13:13",
+          "hostname": "db01"
+        },
+        {
+          "scan": "scan-2026-11-04.xml",
+          "ip": "10.20.0.13",
+          "mac": "00:50:56:9A:13:13",
+          "hostname": "db01"
+        },
+        {
+          "scan": "scan-2026-11-05.xml",
+          "ip": "10.20.0.13",
+          "mac": "00:50:56:9A:13:13",
+          "hostname": "db01"
+        },
+        {
+          "scan": "scan-2026-11-06.xml",
+          "ip": "10.20.0.13",
+          "mac": "00:50:56:9A:13:13",
+          "hostname": "db01"
+        },
+        {
+          "scan": "scan-2026-11-07.xml",
+          "ip": "10.20.0.13",
+          "mac": "00:50:56:9A:13:13",
+          "hostname": "db01"
+        }
+      ],
+      "macs": [
+        "00:50:56:9A:13:13"
+      ],
+      "hostnames": [
+        "db01"
+      ],
+      "first_seen": "2026-11-02T02:00:00.000Z",
+      "last_seen": "2026-11-07T02:00:00.000Z",
+      "is_virtual": true,
+      "flags": [],
+      "merge_notes": [
+        "new device (new MAC): first seen in scan-2026-11-02.xml at 10.20.0.13 (MAC 00:50:56:9A:13:13), hostname db01",
+        "seen in scan-2026-11-03.xml at 10.20.0.13 (MAC 00:50:56:9A:13:13), hostname db01: MAC match",
+        "seen in scan-2026-11-04.xml at 10.20.0.13 (MAC 00:50:56:9A:13:13), hostname db01: MAC match",
+        "seen in scan-2026-11-05.xml at 10.20.0.13 (MAC 00:50:56:9A:13:13), hostname db01: MAC match",
+        "seen in scan-2026-11-06.xml at 10.20.0.13 (MAC 00:50:56:9A:13:13), hostname db01: MAC match",
+        "seen in scan-2026-11-07.xml at 10.20.0.13 (MAC 00:50:56:9A:13:13), hostname db01: MAC match"
+      ],
+      "open_ports_last": [
+        22,
+        5432,
+        6379
+      ],
+      "os_last": "Linux 5.0 - 5.14"
+    },
+    {
+      "id": "mac-0011328e4414",
+      "type": "server",
+      "confidence": 0.8,
+      "classified_by": "rules",
+      "evidence": [
+        {
+          "signal": "vendor-nas",
+          "description": "MAC vendor Synology or QNAP (NAS): MAC vendor Synology Incorporated",
+          "supports": "server",
+          "weight": 0.4
+        },
+        {
+          "signal": "host-server",
+          "description": "hostname dc/fs/web/db/ns/srv/esx/nas + digits: hostname nas01",
+          "supports": "server",
+          "weight": 0.4
+        }
+      ],
+      "sightings": [
+        {
+          "scan": "scan-2026-11-02.xml",
+          "ip": "10.20.0.14",
+          "mac": "00:11:32:8E:44:14",
+          "hostname": "nas01"
+        },
+        {
+          "scan": "scan-2026-11-03.xml",
+          "ip": "10.20.0.14",
+          "mac": "00:11:32:8E:44:14",
+          "hostname": "nas01"
+        },
+        {
+          "scan": "scan-2026-11-04.xml",
+          "ip": "10.20.0.14",
+          "mac": "00:11:32:8E:44:14",
+          "hostname": "nas01"
+        },
+        {
+          "scan": "scan-2026-11-05.xml",
+          "ip": "10.20.0.14",
+          "mac": "00:11:32:8E:44:14",
+          "hostname": "nas01"
+        },
+        {
+          "scan": "scan-2026-11-06.xml",
+          "ip": "10.20.0.14",
+          "mac": "00:11:32:8E:44:14",
+          "hostname": "nas01"
+        },
+        {
+          "scan": "scan-2026-11-07.xml",
+          "ip": "10.20.0.14",
+          "mac": "00:11:32:8E:44:14",
+          "hostname": "nas01"
+        }
+      ],
+      "macs": [
+        "00:11:32:8E:44:14"
+      ],
+      "hostnames": [
+        "nas01"
+      ],
+      "first_seen": "2026-11-02T02:00:00.000Z",
+      "last_seen": "2026-11-07T02:00:00.000Z",
+      "is_virtual": false,
+      "flags": [],
+      "merge_notes": [
+        "new device (new MAC): first seen in scan-2026-11-02.xml at 10.20.0.14 (MAC 00:11:32:8E:44:14), hostname nas01",
+        "seen in scan-2026-11-03.xml at 10.20.0.14 (MAC 00:11:32:8E:44:14), hostname nas01: MAC match",
+        "seen in scan-2026-11-04.xml at 10.20.0.14 (MAC 00:11:32:8E:44:14), hostname nas01: MAC match",
+        "seen in scan-2026-11-05.xml at 10.20.0.14 (MAC 00:11:32:8E:44:14), hostname nas01: MAC match",
+        "seen in scan-2026-11-06.xml at 10.20.0.14 (MAC 00:11:32:8E:44:14), hostname nas01: MAC match",
+        "seen in scan-2026-11-07.xml at 10.20.0.14 (MAC 00:11:32:8E:44:14), hostname nas01: MAC match"
+      ],
+      "open_ports_last": [
+        22,
+        80,
+        139,
+        443,
+        445,
+        5000,
+        5001
+      ],
+      "os_last": "Linux 4.4"
+    },
+    {
+      "id": "mac-1866da5b2015",
+      "type": "server",
+      "confidence": 0.95,
+      "classified_by": "rules",
+      "evidence": [
+        {
+          "signal": "os-class",
+          "description": "reliable OS fingerprint class: OS VMware ESXi 7.0",
+          "supports": "server",
+          "weight": 0.3
+        },
+        {
+          "signal": "port-hypervisor",
+          "description": "902 open with a VMware/ESXi product from a probe: port 902 open, port 80 product \"VMware ESXi Server httpd\"",
+          "supports": "server",
+          "weight": 0.5
+        },
+        {
+          "signal": "host-server",
+          "description": "hostname dc/fs/web/db/ns/srv/esx/nas + digits: hostname esx01",
+          "supports": "server",
+          "weight": 0.4
+        }
+      ],
+      "sightings": [
+        {
+          "scan": "scan-2026-11-02.xml",
+          "ip": "10.20.0.15",
+          "mac": "18:66:DA:5B:20:15",
+          "hostname": "esx01"
+        },
+        {
+          "scan": "scan-2026-11-03.xml",
+          "ip": "10.20.0.15",
+          "mac": "18:66:DA:5B:20:15",
+          "hostname": "esx01"
+        },
+        {
+          "scan": "scan-2026-11-04.xml",
+          "ip": "10.20.0.15",
+          "mac": "18:66:DA:5B:20:15",
+          "hostname": "esx01"
+        },
+        {
+          "scan": "scan-2026-11-05.xml",
+          "ip": "10.20.0.15",
+          "mac": "18:66:DA:5B:20:15",
+          "hostname": "esx01"
+        },
+        {
+          "scan": "scan-2026-11-06.xml",
+          "ip": "10.20.0.15",
+          "mac": "18:66:DA:5B:20:15",
+          "hostname": "esx01"
+        },
+        {
+          "scan": "scan-2026-11-07.xml",
+          "ip": "10.20.0.15",
+          "mac": "18:66:DA:5B:20:15",
+          "hostname": "esx01"
+        }
+      ],
+      "macs": [
+        "18:66:DA:5B:20:15"
+      ],
+      "hostnames": [
+        "esx01"
+      ],
+      "first_seen": "2026-11-02T02:00:00.000Z",
+      "last_seen": "2026-11-07T02:00:00.000Z",
+      "is_virtual": false,
+      "flags": [],
+      "merge_notes": [
+        "new device (new MAC): first seen in scan-2026-11-02.xml at 10.20.0.15 (MAC 18:66:DA:5B:20:15), hostname esx01",
+        "seen in scan-2026-11-03.xml at 10.20.0.15 (MAC 18:66:DA:5B:20:15), hostname esx01: MAC match",
+        "seen in scan-2026-11-04.xml at 10.20.0.15 (MAC 18:66:DA:5B:20:15), hostname esx01: MAC match",
+        "seen in scan-2026-11-05.xml at 10.20.0.15 (MAC 18:66:DA:5B:20:15), hostname esx01: MAC match",
+        "seen in scan-2026-11-06.xml at 10.20.0.15 (MAC 18:66:DA:5B:20:15), hostname esx01: MAC match",
+        "seen in scan-2026-11-07.xml at 10.20.0.15 (MAC 18:66:DA:5B:20:15), hostname esx01: MAC match"
+      ],
+      "open_ports_last": [
+        22,
+        80,
+        427,
+        443,
+        902,
+        9080
+      ],
+      "os_last": "VMware ESXi 7.0"
+    },
+    {
+      "id": "mac-0050569a3116",
+      "type": "server",
+      "confidence": 0.7,
+      "classified_by": "rules",
+      "evidence": [
+        {
+          "signal": "vendor-vm",
+          "description": "MAC vendor VMware (virtual machine): MAC vendor VMware",
+          "supports": "server",
+          "weight": 0.3
+        },
+        {
+          "signal": "host-server",
+          "description": "hostname dc/fs/web/db/ns/srv/esx/nas + digits: hostname ns2",
+          "supports": "server",
+          "weight": 0.4
+        }
+      ],
+      "sightings": [
+        {
+          "scan": "scan-2026-11-02.xml",
+          "ip": "10.20.0.16",
+          "mac": "00:50:56:9A:31:16",
+          "hostname": "ns2"
+        },
+        {
+          "scan": "scan-2026-11-03.xml",
+          "ip": "10.20.0.16",
+          "mac": "00:50:56:9A:31:16",
+          "hostname": "ns2"
+        },
+        {
+          "scan": "scan-2026-11-04.xml",
+          "ip": "10.20.0.16",
+          "mac": "00:50:56:9A:31:16",
+          "hostname": "ns2"
+        },
+        {
+          "scan": "scan-2026-11-05.xml",
+          "ip": "10.20.0.16",
+          "mac": "00:50:56:9A:31:16",
+          "hostname": "ns2"
+        },
+        {
+          "scan": "scan-2026-11-06.xml",
+          "ip": "10.20.0.16",
+          "mac": "00:50:56:9A:31:16",
+          "hostname": "ns2"
+        },
+        {
+          "scan": "scan-2026-11-07.xml",
+          "ip": "10.20.0.16",
+          "mac": "00:50:56:9A:31:16",
+          "hostname": "ns2"
+        }
+      ],
+      "macs": [
+        "00:50:56:9A:31:16"
+      ],
+      "hostnames": [
+        "ns2"
+      ],
+      "first_seen": "2026-11-02T02:00:00.000Z",
+      "last_seen": "2026-11-07T02:00:00.000Z",
+      "is_virtual": true,
+      "flags": [],
+      "merge_notes": [
+        "new device (new MAC): first seen in scan-2026-11-02.xml at 10.20.0.16 (MAC 00:50:56:9A:31:16), hostname ns2",
+        "seen in scan-2026-11-03.xml at 10.20.0.16 (MAC 00:50:56:9A:31:16), hostname ns2: MAC match",
+        "seen in scan-2026-11-04.xml at 10.20.0.16 (MAC 00:50:56:9A:31:16), hostname ns2: MAC match",
+        "seen in scan-2026-11-05.xml at 10.20.0.16 (MAC 00:50:56:9A:31:16), hostname ns2: MAC match",
+        "seen in scan-2026-11-06.xml at 10.20.0.16 (MAC 00:50:56:9A:31:16), hostname ns2: MAC match",
+        "seen in scan-2026-11-07.xml at 10.20.0.16 (MAC 00:50:56:9A:31:16), hostname ns2: MAC match"
+      ],
+      "open_ports_last": [],
+      "os_last": null
+    },
+    {
+      "id": "mac-3cd92b710a30",
+      "type": "printer",
+      "confidence": 0.95,
+      "classified_by": "rules",
+      "evidence": [
+        {
+          "signal": "probe-devicetype",
+          "description": "a conf=10 service probe reports a device type: port 80 probe: devicetype \"printer\"",
+          "supports": "printer",
+          "weight": 0.5
+        },
+        {
+          "signal": "os-class",
+          "description": "reliable OS fingerprint class: OS class \"printer\" (HP LaserJet M404 printer)",
+          "supports": "printer",
+          "weight": 0.3
+        },
+        {
+          "signal": "port-printer",
+          "description": "two of 9100 (JetDirect), 515 (LPD), 631 (IPP) open: open: 9100, 515, 631",
+          "supports": "printer",
+          "weight": 0.4
+        },
+        {
+          "signal": "host-printer",
+          "description": "hostname starts with prn or mfp: hostname prn-hp-2f",
+          "supports": "printer",
+          "weight": 0.4
+        }
+      ],
+      "sightings": [
+        {
+          "scan": "scan-2026-11-02.xml",
+          "ip": "10.20.0.30",
+          "mac": "3C:D9:2B:71:0A:30",
+          "hostname": "prn-hp-2f"
+        },
+        {
+          "scan": "scan-2026-11-03.xml",
+          "ip": "10.20.0.30",
+          "mac": "3C:D9:2B:71:0A:30",
+          "hostname": "prn-hp-2f"
+        },
+        {
+          "scan": "scan-2026-11-04.xml",
+          "ip": "10.20.0.30",
+          "mac": "3C:D9:2B:71:0A:30",
+          "hostname": "prn-hp-2f"
+        },
+        {
+          "scan": "scan-2026-11-05.xml",
+          "ip": "10.20.0.30",
+          "mac": "3C:D9:2B:71:0A:30",
+          "hostname": "prn-hp-2f"
+        },
+        {
+          "scan": "scan-2026-11-06.xml",
+          "ip": "10.20.0.30",
+          "mac": "3C:D9:2B:71:0A:30",
+          "hostname": "prn-hp-2f"
+        },
+        {
+          "scan": "scan-2026-11-07.xml",
+          "ip": "10.20.0.30",
+          "mac": "3C:D9:2B:71:0A:30",
+          "hostname": "prn-hp-2f"
+        }
+      ],
+      "macs": [
+        "3C:D9:2B:71:0A:30"
+      ],
+      "hostnames": [
+        "prn-hp-2f"
+      ],
+      "first_seen": "2026-11-02T02:00:00.000Z",
+      "last_seen": "2026-11-07T02:00:00.000Z",
+      "is_virtual": false,
+      "flags": [],
+      "merge_notes": [
+        "new device (new MAC): first seen in scan-2026-11-02.xml at 10.20.0.30 (MAC 3C:D9:2B:71:0A:30), hostname prn-hp-2f",
+        "seen in scan-2026-11-03.xml at 10.20.0.30 (MAC 3C:D9:2B:71:0A:30), hostname prn-hp-2f: MAC match",
+        "seen in scan-2026-11-04.xml at 10.20.0.30 (MAC 3C:D9:2B:71:0A:30), hostname prn-hp-2f: MAC match",
+        "seen in scan-2026-11-05.xml at 10.20.0.30 (MAC 3C:D9:2B:71:0A:30), hostname prn-hp-2f: MAC match",
+        "seen in scan-2026-11-06.xml at 10.20.0.30 (MAC 3C:D9:2B:71:0A:30), hostname prn-hp-2f: MAC match",
+        "seen in scan-2026-11-07.xml at 10.20.0.30 (MAC 3C:D9:2B:71:0A:30), hostname prn-hp-2f: MAC match"
+      ],
+      "open_ports_last": [
+        80,
+        443,
+        515,
+        631,
+        8080,
+        9100
+      ],
+      "os_last": "HP LaserJet M404 printer"
+    },
+    {
+      "id": "mac-0080772c9d31",
+      "type": "printer",
+      "confidence": 0.9,
+      "classified_by": "rules",
+      "evidence": [
+        {
+          "signal": "probe-devicetype",
+          "description": "a conf=10 service probe reports a device type: port 80 probe: devicetype \"printer\"",
+          "supports": "printer",
+          "weight": 0.5
+        },
+        {
+          "signal": "port-printer",
+          "description": "two of 9100 (JetDirect), 515 (LPD), 631 (IPP) open: open: 9100, 515, 631",
+          "supports": "printer",
+          "weight": 0.4
+        }
+      ],
+      "sightings": [
+        {
+          "scan": "scan-2026-11-02.xml",
+          "ip": "10.20.0.31",
+          "mac": "00:80:77:2C:9D:31"
+        },
+        {
+          "scan": "scan-2026-11-03.xml",
+          "ip": "10.20.0.31",
+          "mac": "00:80:77:2C:9D:31"
+        },
+        {
+          "scan": "scan-2026-11-04.xml",
+          "ip": "10.20.0.31",
+          "mac": "00:80:77:2C:9D:31"
+        }
+      ],
+      "macs": [
+        "00:80:77:2C:9D:31"
+      ],
+      "hostnames": [],
+      "first_seen": "2026-11-02T02:00:00.000Z",
+      "last_seen": "2026-11-04T02:00:00.000Z",
+      "is_virtual": false,
+      "flags": [],
+      "merge_notes": [
+        "new device (new MAC): first seen in scan-2026-11-02.xml at 10.20.0.31 (MAC 00:80:77:2C:9D:31)",
+        "seen in scan-2026-11-03.xml at 10.20.0.31 (MAC 00:80:77:2C:9D:31): MAC match",
+        "seen in scan-2026-11-04.xml at 10.20.0.31 (MAC 00:80:77:2C:9D:31): MAC match"
+      ],
+      "open_ports_last": [
+        80,
+        443,
+        515,
+        631,
+        9100
+      ],
+      "os_last": null
+    },
+    {
+      "id": "mac-0026735e8b32",
+      "type": "printer",
+      "confidence": 0.8,
+      "classified_by": "rules",
+      "evidence": [
+        {
+          "signal": "port-printer",
+          "description": "two of 9100 (JetDirect), 515 (LPD), 631 (IPP) open: open: 9100, 515, 631",
+          "supports": "printer",
+          "weight": 0.4
+        },
+        {
+          "signal": "host-printer",
+          "description": "hostname starts with prn or mfp: hostname mfp-1f",
+          "supports": "printer",
+          "weight": 0.4
+        }
+      ],
+      "sightings": [
+        {
+          "scan": "scan-2026-11-02.xml",
+          "ip": "10.20.0.32",
+          "mac": "00:26:73:5E:8B:32",
+          "hostname": "mfp-1f"
+        },
+        {
+          "scan": "scan-2026-11-03.xml",
+          "ip": "10.20.0.32",
+          "mac": "00:26:73:5E:8B:32",
+          "hostname": "mfp-1f"
+        },
+        {
+          "scan": "scan-2026-11-04.xml",
+          "ip": "10.20.0.32",
+          "mac": "00:26:73:5E:8B:32",
+          "hostname": "mfp-1f"
+        },
+        {
+          "scan": "scan-2026-11-05.xml",
+          "ip": "10.20.0.32",
+          "mac": "00:26:73:5E:8B:32",
+          "hostname": "mfp-1f"
+        },
+        {
+          "scan": "scan-2026-11-06.xml",
+          "ip": "10.20.0.32",
+          "mac": "00:26:73:5E:8B:32",
+          "hostname": "mfp-1f"
+        },
+        {
+          "scan": "scan-2026-11-07.xml",
+          "ip": "10.20.0.32",
+          "mac": "00:26:73:5E:8B:32",
+          "hostname": "mfp-1f"
+        }
+      ],
+      "macs": [
+        "00:26:73:5E:8B:32"
+      ],
+      "hostnames": [
+        "mfp-1f"
+      ],
+      "first_seen": "2026-11-02T02:00:00.000Z",
+      "last_seen": "2026-11-07T02:00:00.000Z",
+      "is_virtual": false,
+      "flags": [],
+      "merge_notes": [
+        "new device (new MAC): first seen in scan-2026-11-02.xml at 10.20.0.32 (MAC 00:26:73:5E:8B:32), hostname mfp-1f",
+        "seen in scan-2026-11-03.xml at 10.20.0.32 (MAC 00:26:73:5E:8B:32), hostname mfp-1f: MAC match",
+        "seen in scan-2026-11-04.xml at 10.20.0.32 (MAC 00:26:73:5E:8B:32), hostname mfp-1f: MAC match",
+        "seen in scan-2026-11-05.xml at 10.20.0.32 (MAC 00:26:73:5E:8B:32), hostname mfp-1f: MAC match",
+        "seen in scan-2026-11-06.xml at 10.20.0.32 (MAC 00:26:73:5E:8B:32), hostname mfp-1f: MAC match",
+        "seen in scan-2026-11-07.xml at 10.20.0.32 (MAC 00:26:73:5E:8B:32), hostname mfp-1f: MAC match"
+      ],
+      "open_ports_last": [
+        21,
+        80,
+        139,
+        443,
+        445,
+        515,
+        631,
+        9100
+      ],
+      "os_last": null
+    },
+    {
+      "id": "mac-4419b60d2740",
+      "type": "camera",
+      "confidence": 0.95,
+      "classified_by": "rules",
+      "evidence": [
+        {
+          "signal": "probe-devicetype",
+          "description": "a conf=10 service probe reports a device type: port 554 probe: devicetype \"webcam\"",
+          "supports": "camera",
+          "weight": 0.5
+        },
+        {
+          "signal": "port-camera",
+          "description": "554 (RTSP) or 37777 (Dahua) open: open: 554",
+          "supports": "camera",
+          "weight": 0.4
+        },
+        {
+          "signal": "vendor-camera",
+          "description": "MAC vendor Hikvision, Dahua or Axis: MAC vendor Hangzhou Hikvision Digital Technology",
+          "supports": "camera",
+          "weight": 0.3
+        }
+      ],
+      "sightings": [
+        {
+          "scan": "scan-2026-11-02.xml",
+          "ip": "10.20.0.40",
+          "mac": "44:19:B6:0D:27:40"
+        },
+        {
+          "scan": "scan-2026-11-03.xml",
+          "ip": "10.20.0.40",
+          "mac": "44:19:B6:0D:27:40"
+        },
+        {
+          "scan": "scan-2026-11-04.xml",
+          "ip": "10.20.0.40",
+          "mac": "44:19:B6:0D:27:40"
+        },
+        {
+          "scan": "scan-2026-11-05.xml",
+          "ip": "10.20.0.40",
+          "mac": "44:19:B6:0D:27:40"
+        },
+        {
+          "scan": "scan-2026-11-06.xml",
+          "ip": "10.20.0.40",
+          "mac": "44:19:B6:0D:27:40"
+        },
+        {
+          "scan": "scan-2026-11-07.xml",
+          "ip": "10.20.0.40",
+          "mac": "44:19:B6:0D:27:40"
+        }
+      ],
+      "macs": [
+        "44:19:B6:0D:27:40"
+      ],
+      "hostnames": [],
+      "first_seen": "2026-11-02T02:00:00.000Z",
+      "last_seen": "2026-11-07T02:00:00.000Z",
+      "is_virtual": false,
+      "flags": [],
+      "merge_notes": [
+        "new device (new MAC): first seen in scan-2026-11-02.xml at 10.20.0.40 (MAC 44:19:B6:0D:27:40)",
+        "seen in scan-2026-11-03.xml at 10.20.0.40 (MAC 44:19:B6:0D:27:40): MAC match",
+        "seen in scan-2026-11-04.xml at 10.20.0.40 (MAC 44:19:B6:0D:27:40): MAC match",
+        "seen in scan-2026-11-05.xml at 10.20.0.40 (MAC 44:19:B6:0D:27:40): MAC match",
+        "seen in scan-2026-11-06.xml at 10.20.0.40 (MAC 44:19:B6:0D:27:40): MAC match",
+        "seen in scan-2026-11-07.xml at 10.20.0.40 (MAC 44:19:B6:0D:27:40): MAC match"
+      ],
+      "open_ports_last": [
+        80,
+        554,
+        8000
+      ],
+      "os_last": "Linux 3.0 - 3.10"
+    },
+    {
+      "id": "mac-00408ca36141",
+      "type": "camera",
+      "confidence": 0.95,
+      "classified_by": "rules",
+      "evidence": [
+        {
+          "signal": "probe-devicetype",
+          "description": "a conf=10 service probe reports a device type: port 21 probe: devicetype \"webcam\"",
+          "supports": "camera",
+          "weight": 0.5
+        },
+        {
+          "signal": "port-camera",
+          "description": "554 (RTSP) or 37777 (Dahua) open: open: 554",
+          "supports": "camera",
+          "weight": 0.4
+        },
+        {
+          "signal": "vendor-camera",
+          "description": "MAC vendor Hikvision, Dahua or Axis: MAC vendor Axis Communications AB",
+          "supports": "camera",
+          "weight": 0.3
+        },
+        {
+          "signal": "host-camera",
+          "description": "hostname starts with cam-: hostname cam-parking",
+          "supports": "camera",
+          "weight": 0.3
+        }
+      ],
+      "sightings": [
+        {
+          "scan": "scan-2026-11-02.xml",
+          "ip": "10.20.0.41",
+          "mac": "00:40:8C:A3:61:41",
+          "hostname": "cam-parking"
+        },
+        {
+          "scan": "scan-2026-11-03.xml",
+          "ip": "10.20.0.41",
+          "mac": "00:40:8C:A3:61:41",
+          "hostname": "cam-parking"
+        },
+        {
+          "scan": "scan-2026-11-04.xml",
+          "ip": "10.20.0.41",
+          "mac": "00:40:8C:A3:61:41",
+          "hostname": "cam-parking"
+        },
+        {
+          "scan": "scan-2026-11-05.xml",
+          "ip": "10.20.0.41",
+          "mac": "00:40:8C:A3:61:41",
+          "hostname": "cam-parking"
+        },
+        {
+          "scan": "scan-2026-11-06.xml",
+          "ip": "10.20.0.41",
+          "mac": "00:40:8C:A3:61:41",
+          "hostname": "cam-parking"
+        },
+        {
+          "scan": "scan-2026-11-07.xml",
+          "ip": "10.20.0.41",
+          "mac": "00:40:8C:A3:61:41",
+          "hostname": "cam-parking"
+        }
+      ],
+      "macs": [
+        "00:40:8C:A3:61:41"
+      ],
+      "hostnames": [
+        "cam-parking"
+      ],
+      "first_seen": "2026-11-02T02:00:00.000Z",
+      "last_seen": "2026-11-07T02:00:00.000Z",
+      "is_virtual": false,
+      "flags": [],
+      "merge_notes": [
+        "new device (new MAC): first seen in scan-2026-11-02.xml at 10.20.0.41 (MAC 00:40:8C:A3:61:41), hostname cam-parking",
+        "seen in scan-2026-11-03.xml at 10.20.0.41 (MAC 00:40:8C:A3:61:41), hostname cam-parking: MAC match",
+        "seen in scan-2026-11-04.xml at 10.20.0.41 (MAC 00:40:8C:A3:61:41), hostname cam-parking: MAC match",
+        "seen in scan-2026-11-05.xml at 10.20.0.41 (MAC 00:40:8C:A3:61:41), hostname cam-parking: MAC match",
+        "seen in scan-2026-11-06.xml at 10.20.0.41 (MAC 00:40:8C:A3:61:41), hostname cam-parking: MAC match",
+        "seen in scan-2026-11-07.xml at 10.20.0.41 (MAC 00:40:8C:A3:61:41), hostname cam-parking: MAC match"
+      ],
+      "open_ports_last": [
+        21,
+        80,
+        443,
+        554
+      ],
+      "os_last": "Linux 4.9 - 5.4"
+    },
+    {
+      "id": "mac-3cef8c19e242",
+      "type": "camera",
+      "confidence": 0.7,
+      "classified_by": "rules",
+      "evidence": [
+        {
+          "signal": "port-camera",
+          "description": "554 (RTSP) or 37777 (Dahua) open: open: 554, 37777",
+          "supports": "camera",
+          "weight": 0.4
+        },
+        {
+          "signal": "vendor-camera",
+          "description": "MAC vendor Hikvision, Dahua or Axis: MAC vendor Zhejiang Dahua Technology",
+          "supports": "camera",
+          "weight": 0.3
+        }
+      ],
+      "sightings": [
+        {
+          "scan": "scan-2026-11-02.xml",
+          "ip": "10.20.0.42",
+          "mac": "3C:EF:8C:19:E2:42"
+        },
+        {
+          "scan": "scan-2026-11-03.xml",
+          "ip": "10.20.0.42",
+          "mac": "3C:EF:8C:19:E2:42"
+        },
+        {
+          "scan": "scan-2026-11-04.xml",
+          "ip": "10.20.0.42",
+          "mac": "3C:EF:8C:19:E2:42"
+        },
+        {
+          "scan": "scan-2026-11-05.xml",
+          "ip": "10.20.0.42",
+          "mac": "3C:EF:8C:19:E2:42"
+        },
+        {
+          "scan": "scan-2026-11-06.xml",
+          "ip": "10.20.0.42",
+          "mac": "3C:EF:8C:19:E2:42"
+        },
+        {
+          "scan": "scan-2026-11-07.xml",
+          "ip": "10.20.0.42",
+          "mac": "3C:EF:8C:19:E2:42"
+        }
+      ],
+      "macs": [
+        "3C:EF:8C:19:E2:42"
+      ],
+      "hostnames": [],
+      "first_seen": "2026-11-02T02:00:00.000Z",
+      "last_seen": "2026-11-07T02:00:00.000Z",
+      "is_virtual": false,
+      "flags": [],
+      "merge_notes": [
+        "new device (new MAC): first seen in scan-2026-11-02.xml at 10.20.0.42 (MAC 3C:EF:8C:19:E2:42)",
+        "seen in scan-2026-11-03.xml at 10.20.0.42 (MAC 3C:EF:8C:19:E2:42): MAC match",
+        "seen in scan-2026-11-04.xml at 10.20.0.42 (MAC 3C:EF:8C:19:E2:42): MAC match",
+        "seen in scan-2026-11-05.xml at 10.20.0.42 (MAC 3C:EF:8C:19:E2:42): MAC match",
+        "seen in scan-2026-11-06.xml at 10.20.0.42 (MAC 3C:EF:8C:19:E2:42): MAC match",
+        "seen in scan-2026-11-07.xml at 10.20.0.42 (MAC 3C:EF:8C:19:E2:42): MAC match"
+      ],
+      "open_ports_last": [
+        80,
+        554,
+        37777
+      ],
+      "os_last": null
+    },
+    {
+      "id": "mac-805ec0441b50",
+      "type": "phone",
+      "confidence": 0.95,
+      "classified_by": "rules",
+      "evidence": [
+        {
+          "signal": "probe-devicetype",
+          "description": "a conf=10 service probe reports a device type: port 5060 probe: devicetype \"VoIP phone\"",
+          "supports": "phone",
+          "weight": 0.5
+        },
+        {
+          "signal": "port-voip",
+          "description": "5060 (SIP) or 2000 (SCCP) open: open: 5060",
+          "supports": "phone",
+          "weight": 0.3
+        },
+        {
+          "signal": "vendor-voip",
+          "description": "MAC vendor Polycom or Yealink: MAC vendor YEALINK(XIAMEN) NETWORK TECHNOLOGY",
+          "supports": "phone",
+          "weight": 0.3
+        }
+      ],
+      "sightings": [
+        {
+          "scan": "scan-2026-11-02.xml",
+          "ip": "10.20.0.50",
+          "mac": "80:5E:C0:44:1B:50"
+        },
+        {
+          "scan": "scan-2026-11-03.xml",
+          "ip": "10.20.0.50",
+          "mac": "80:5E:C0:44:1B:50"
+        },
+        {
+          "scan": "scan-2026-11-04.xml",
+          "ip": "10.20.0.50",
+          "mac": "80:5E:C0:44:1B:50"
+        },
+        {
+          "scan": "scan-2026-11-05.xml",
+          "ip": "10.20.0.50",
+          "mac": "80:5E:C0:44:1B:50"
+        },
+        {
+          "scan": "scan-2026-11-06.xml",
+          "ip": "10.20.0.50",
+          "mac": "80:5E:C0:44:1B:50"
+        },
+        {
+          "scan": "scan-2026-11-07.xml",
+          "ip": "10.20.0.50",
+          "mac": "80:5E:C0:44:1B:50"
+        }
+      ],
+      "macs": [
+        "80:5E:C0:44:1B:50"
+      ],
+      "hostnames": [],
+      "first_seen": "2026-11-02T02:00:00.000Z",
+      "last_seen": "2026-11-07T02:00:00.000Z",
+      "is_virtual": false,
+      "flags": [],
+      "merge_notes": [
+        "new device (new MAC): first seen in scan-2026-11-02.xml at 10.20.0.50 (MAC 80:5E:C0:44:1B:50)",
+        "seen in scan-2026-11-03.xml at 10.20.0.50 (MAC 80:5E:C0:44:1B:50): MAC match",
+        "seen in scan-2026-11-04.xml at 10.20.0.50 (MAC 80:5E:C0:44:1B:50): MAC match",
+        "seen in scan-2026-11-05.xml at 10.20.0.50 (MAC 80:5E:C0:44:1B:50): MAC match",
+        "seen in scan-2026-11-06.xml at 10.20.0.50 (MAC 80:5E:C0:44:1B:50): MAC match",
+        "seen in scan-2026-11-07.xml at 10.20.0.50 (MAC 80:5E:C0:44:1B:50): MAC match"
+      ],
+      "open_ports_last": [
+        80,
+        443,
+        5060
+      ],
+      "os_last": null
+    },
+    {
+      "id": "mac-0004f29c7a51",
+      "type": "phone",
+      "confidence": 0.95,
+      "classified_by": "rules",
+      "evidence": [
+        {
+          "signal": "probe-devicetype",
+          "description": "a conf=10 service probe reports a device type: port 5060 probe: devicetype \"VoIP phone\"",
+          "supports": "phone",
+          "weight": 0.5
+        },
+        {
+          "signal": "port-voip",
+          "description": "5060 (SIP) or 2000 (SCCP) open: open: 5060",
+          "supports": "phone",
+          "weight": 0.3
+        },
+        {
+          "signal": "vendor-voip",
+          "description": "MAC vendor Polycom or Yealink: MAC vendor Polycom",
+          "supports": "phone",
+          "weight": 0.3
+        }
+      ],
+      "sightings": [
+        {
+          "scan": "scan-2026-11-02.xml",
+          "ip": "10.20.0.51",
+          "mac": "00:04:F2:9C:7A:51"
+        },
+        {
+          "scan": "scan-2026-11-03.xml",
+          "ip": "10.20.0.51",
+          "mac": "00:04:F2:9C:7A:51"
+        },
+        {
+          "scan": "scan-2026-11-04.xml",
+          "ip": "10.20.0.51",
+          "mac": "00:04:F2:9C:7A:51"
+        },
+        {
+          "scan": "scan-2026-11-05.xml",
+          "ip": "10.20.0.51",
+          "mac": "00:04:F2:9C:7A:51"
+        },
+        {
+          "scan": "scan-2026-11-06.xml",
+          "ip": "10.20.0.51",
+          "mac": "00:04:F2:9C:7A:51"
+        },
+        {
+          "scan": "scan-2026-11-07.xml",
+          "ip": "10.20.0.51",
+          "mac": "00:04:F2:9C:7A:51"
+        }
+      ],
+      "macs": [
+        "00:04:F2:9C:7A:51"
+      ],
+      "hostnames": [],
+      "first_seen": "2026-11-02T02:00:00.000Z",
+      "last_seen": "2026-11-07T02:00:00.000Z",
+      "is_virtual": false,
+      "flags": [],
+      "merge_notes": [
+        "new device (new MAC): first seen in scan-2026-11-02.xml at 10.20.0.51 (MAC 00:04:F2:9C:7A:51)",
+        "seen in scan-2026-11-03.xml at 10.20.0.51 (MAC 00:04:F2:9C:7A:51): MAC match",
+        "seen in scan-2026-11-04.xml at 10.20.0.51 (MAC 00:04:F2:9C:7A:51): MAC match",
+        "seen in scan-2026-11-05.xml at 10.20.0.51 (MAC 00:04:F2:9C:7A:51): MAC match",
+        "seen in scan-2026-11-06.xml at 10.20.0.51 (MAC 00:04:F2:9C:7A:51): MAC match",
+        "seen in scan-2026-11-07.xml at 10.20.0.51 (MAC 00:04:F2:9C:7A:51): MAC match"
+      ],
+      "open_ports_last": [
+        80,
+        443,
+        5060
+      ],
+      "os_last": null
+    },
+    {
+      "id": "mac-001ebdd73352",
+      "type": "phone",
+      "confidence": 0.6,
+      "classified_by": "rules",
+      "evidence": [
+        {
+          "signal": "os-class",
+          "description": "reliable OS fingerprint class: OS class \"VoIP phone\" (Cisco 7975G IP phone)",
+          "supports": "phone",
+          "weight": 0.3
+        },
+        {
+          "signal": "port-voip",
+          "description": "5060 (SIP) or 2000 (SCCP) open: open: 5060, 2000",
+          "supports": "phone",
+          "weight": 0.3
+        }
+      ],
+      "sightings": [
+        {
+          "scan": "scan-2026-11-02.xml",
+          "ip": "10.20.0.52",
+          "mac": "00:1E:BD:D7:33:52"
+        },
+        {
+          "scan": "scan-2026-11-03.xml",
+          "ip": "10.20.0.52",
+          "mac": "00:1E:BD:D7:33:52"
+        },
+        {
+          "scan": "scan-2026-11-04.xml",
+          "ip": "10.20.0.52",
+          "mac": "00:1E:BD:D7:33:52"
+        },
+        {
+          "scan": "scan-2026-11-05.xml",
+          "ip": "10.20.0.52",
+          "mac": "00:1E:BD:D7:33:52"
+        },
+        {
+          "scan": "scan-2026-11-06.xml",
+          "ip": "10.20.0.52",
+          "mac": "00:1E:BD:D7:33:52"
+        },
+        {
+          "scan": "scan-2026-11-07.xml",
+          "ip": "10.20.0.52",
+          "mac": "00:1E:BD:D7:33:52"
+        }
+      ],
+      "macs": [
+        "00:1E:BD:D7:33:52"
+      ],
+      "hostnames": [],
+      "first_seen": "2026-11-02T02:00:00.000Z",
+      "last_seen": "2026-11-07T02:00:00.000Z",
+      "is_virtual": false,
+      "flags": [],
+      "merge_notes": [
+        "new device (new MAC): first seen in scan-2026-11-02.xml at 10.20.0.52 (MAC 00:1E:BD:D7:33:52)",
+        "seen in scan-2026-11-03.xml at 10.20.0.52 (MAC 00:1E:BD:D7:33:52): MAC match",
+        "seen in scan-2026-11-04.xml at 10.20.0.52 (MAC 00:1E:BD:D7:33:52): MAC match",
+        "seen in scan-2026-11-05.xml at 10.20.0.52 (MAC 00:1E:BD:D7:33:52): MAC match",
+        "seen in scan-2026-11-06.xml at 10.20.0.52 (MAC 00:1E:BD:D7:33:52): MAC match",
+        "seen in scan-2026-11-07.xml at 10.20.0.52 (MAC 00:1E:BD:D7:33:52): MAC match"
+      ],
+      "open_ports_last": [
+        80,
+        2000,
+        5060
+      ],
+      "os_last": "Cisco 7975G IP phone"
+    },
+    {
+      "id": "mac-8c79f53ea060",
+      "type": "unknown",
+      "confidence": 0,
+      "classified_by": "llm",
+      "evidence": [
+        {
+          "signal": "llm-unknown",
+          "description": "LLM: not enough evidence (mac_vendors: Samsung Electronics (vendor makes many device types); open_ports: 8001, 8002, 9197 (conf 3, no product or devicetype); rule_evidence: empty, no rule matched)",
+          "supports": "unknown",
+          "weight": 0
+        }
+      ],
+      "sightings": [
+        {
+          "scan": "scan-2026-11-02.xml",
+          "ip": "10.20.0.60",
+          "mac": "8C:79:F5:3E:A0:60"
+        },
+        {
+          "scan": "scan-2026-11-03.xml",
+          "ip": "10.20.0.60",
+          "mac": "8C:79:F5:3E:A0:60"
+        },
+        {
+          "scan": "scan-2026-11-04.xml",
+          "ip": "10.20.0.60",
+          "mac": "8C:79:F5:3E:A0:60"
+        },
+        {
+          "scan": "scan-2026-11-05.xml",
+          "ip": "10.20.0.60",
+          "mac": "8C:79:F5:3E:A0:60"
+        },
+        {
+          "scan": "scan-2026-11-06.xml",
+          "ip": "10.20.0.60",
+          "mac": "8C:79:F5:3E:A0:60"
+        },
+        {
+          "scan": "scan-2026-11-07.xml",
+          "ip": "10.20.0.60",
+          "mac": "8C:79:F5:3E:A0:60"
+        }
+      ],
+      "macs": [
+        "8C:79:F5:3E:A0:60"
+      ],
+      "hostnames": [],
+      "first_seen": "2026-11-02T02:00:00.000Z",
+      "last_seen": "2026-11-07T02:00:00.000Z",
+      "is_virtual": false,
+      "flags": [],
+      "merge_notes": [
+        "new device (new MAC): first seen in scan-2026-11-02.xml at 10.20.0.60 (MAC 8C:79:F5:3E:A0:60)",
+        "seen in scan-2026-11-03.xml at 10.20.0.60 (MAC 8C:79:F5:3E:A0:60): MAC match",
+        "seen in scan-2026-11-04.xml at 10.20.0.60 (MAC 8C:79:F5:3E:A0:60): MAC match",
+        "seen in scan-2026-11-05.xml at 10.20.0.60 (MAC 8C:79:F5:3E:A0:60): MAC match",
+        "seen in scan-2026-11-06.xml at 10.20.0.60 (MAC 8C:79:F5:3E:A0:60): MAC match",
+        "seen in scan-2026-11-07.xml at 10.20.0.60 (MAC 8C:79:F5:3E:A0:60): MAC match"
+      ],
+      "open_ports_last": [
+        8001,
+        8002,
+        9197
+      ],
+      "os_last": null
+    },
+    {
+      "id": "mac-f4f5d83b9061",
+      "type": "iot",
+      "confidence": 0.75,
+      "classified_by": "llm",
+      "evidence": [
+        {
+          "signal": "os-class",
+          "description": "reliable OS fingerprint class: OS class \"media device\" (Google Chromecast)",
+          "supports": "iot",
+          "weight": 0.3
+        },
+        {
+          "signal": "llm",
+          "description": "os: Google Chromecast, class media device, family embedded, accuracy 95",
+          "supports": "iot",
+          "weight": 0.75
+        },
+        {
+          "signal": "llm",
+          "description": "rule_evidence: reliable OS fingerprint class media device (Google Chromecast) -> iot",
+          "supports": "iot",
+          "weight": 0.75
+        },
+        {
+          "signal": "llm",
+          "description": "open_ports: 8008, 8009, 8443 (conf 3)",
+          "supports": "iot",
+          "weight": 0.75
+        }
+      ],
+      "sightings": [
+        {
+          "scan": "scan-2026-11-02.xml",
+          "ip": "10.20.0.61",
+          "mac": "F4:F5:D8:3B:90:61"
+        },
+        {
+          "scan": "scan-2026-11-03.xml",
+          "ip": "10.20.0.61",
+          "mac": "F4:F5:D8:3B:90:61"
+        },
+        {
+          "scan": "scan-2026-11-04.xml",
+          "ip": "10.20.0.61",
+          "mac": "F4:F5:D8:3B:90:61"
+        },
+        {
+          "scan": "scan-2026-11-05.xml",
+          "ip": "10.20.0.61",
+          "mac": "F4:F5:D8:3B:90:61"
+        },
+        {
+          "scan": "scan-2026-11-06.xml",
+          "ip": "10.20.0.61",
+          "mac": "F4:F5:D8:3B:90:61"
+        },
+        {
+          "scan": "scan-2026-11-07.xml",
+          "ip": "10.20.0.61",
+          "mac": "F4:F5:D8:3B:90:61"
+        }
+      ],
+      "macs": [
+        "F4:F5:D8:3B:90:61"
+      ],
+      "hostnames": [],
+      "first_seen": "2026-11-02T02:00:00.000Z",
+      "last_seen": "2026-11-07T02:00:00.000Z",
+      "is_virtual": false,
+      "flags": [],
+      "merge_notes": [
+        "new device (new MAC): first seen in scan-2026-11-02.xml at 10.20.0.61 (MAC F4:F5:D8:3B:90:61)",
+        "seen in scan-2026-11-03.xml at 10.20.0.61 (MAC F4:F5:D8:3B:90:61): MAC match",
+        "seen in scan-2026-11-04.xml at 10.20.0.61 (MAC F4:F5:D8:3B:90:61): MAC match",
+        "seen in scan-2026-11-05.xml at 10.20.0.61 (MAC F4:F5:D8:3B:90:61): MAC match",
+        "seen in scan-2026-11-06.xml at 10.20.0.61 (MAC F4:F5:D8:3B:90:61): MAC match",
+        "seen in scan-2026-11-07.xml at 10.20.0.61 (MAC F4:F5:D8:3B:90:61): MAC match"
+      ],
+      "open_ports_last": [
+        8008,
+        8009,
+        8443
+      ],
+      "os_last": "Google Chromecast"
+    },
+    {
+      "id": "mac-0040846dc562",
+      "type": "iot",
+      "confidence": 0.7,
+      "classified_by": "llm",
+      "evidence": [
+        {
+          "signal": "port-modbus",
+          "description": "502 (Modbus) open: industrial controller: open: 502",
+          "supports": "iot",
+          "weight": 0.4
+        },
+        {
+          "signal": "llm",
+          "description": "open_ports: 502 (Modbus) open, conf 3",
+          "supports": "iot",
+          "weight": 0.7
+        },
+        {
+          "signal": "llm",
+          "description": "rule_evidence: 502 (Modbus) open: industrial controller -> iot",
+          "supports": "iot",
+          "weight": 0.7
+        },
+        {
+          "signal": "llm",
+          "description": "open_ports: 80 product lighttpd 1.4.35 (embedded web server)",
+          "supports": "iot",
+          "weight": 0.7
+        }
+      ],
+      "sightings": [
+        {
+          "scan": "scan-2026-11-02.xml",
+          "ip": "10.20.0.62",
+          "mac": "00:40:84:6D:C5:62"
+        },
+        {
+          "scan": "scan-2026-11-03.xml",
+          "ip": "10.20.0.62",
+          "mac": "00:40:84:6D:C5:62"
+        },
+        {
+          "scan": "scan-2026-11-04.xml",
+          "ip": "10.20.0.62",
+          "mac": "00:40:84:6D:C5:62"
+        },
+        {
+          "scan": "scan-2026-11-05.xml",
+          "ip": "10.20.0.62",
+          "mac": "00:40:84:6D:C5:62"
+        },
+        {
+          "scan": "scan-2026-11-06.xml",
+          "ip": "10.20.0.62",
+          "mac": "00:40:84:6D:C5:62"
+        },
+        {
+          "scan": "scan-2026-11-07.xml",
+          "ip": "10.20.0.62",
+          "mac": "00:40:84:6D:C5:62"
+        }
+      ],
+      "macs": [
+        "00:40:84:6D:C5:62"
+      ],
+      "hostnames": [],
+      "first_seen": "2026-11-02T02:00:00.000Z",
+      "last_seen": "2026-11-07T02:00:00.000Z",
+      "is_virtual": false,
+      "flags": [],
+      "merge_notes": [
+        "new device (new MAC): first seen in scan-2026-11-02.xml at 10.20.0.62 (MAC 00:40:84:6D:C5:62)",
+        "seen in scan-2026-11-03.xml at 10.20.0.62 (MAC 00:40:84:6D:C5:62): MAC match",
+        "seen in scan-2026-11-04.xml at 10.20.0.62 (MAC 00:40:84:6D:C5:62): MAC match",
+        "seen in scan-2026-11-05.xml at 10.20.0.62 (MAC 00:40:84:6D:C5:62): MAC match",
+        "seen in scan-2026-11-06.xml at 10.20.0.62 (MAC 00:40:84:6D:C5:62): MAC match",
+        "seen in scan-2026-11-07.xml at 10.20.0.62 (MAC 00:40:84:6D:C5:62): MAC match"
+      ],
+      "open_ports_last": [
+        80,
+        502
+      ],
+      "os_last": null
+    },
+    {
+      "id": "mac-00068e41c263",
+      "type": "iot",
+      "confidence": 0.6,
+      "classified_by": "llm",
+      "evidence": [
+        {
+          "signal": "llm",
+          "description": "mac_vendors: HID Corporation (access control hardware vendor)",
+          "supports": "iot",
+          "weight": 0.6
+        },
+        {
+          "signal": "llm",
+          "description": "open_ports: 22 product Dropbear sshd 2019.78 (embedded SSH daemon)",
+          "supports": "iot",
+          "weight": 0.6
+        },
+        {
+          "signal": "llm",
+          "description": "open_ports: 80, 443, 4070 (low confidence, no product)",
+          "supports": "iot",
+          "weight": 0.6
+        }
+      ],
+      "sightings": [
+        {
+          "scan": "scan-2026-11-02.xml",
+          "ip": "10.20.0.63",
+          "mac": "00:06:8E:41:C2:63"
+        },
+        {
+          "scan": "scan-2026-11-03.xml",
+          "ip": "10.20.0.63",
+          "mac": "00:06:8E:41:C2:63"
+        },
+        {
+          "scan": "scan-2026-11-04.xml",
+          "ip": "10.20.0.63",
+          "mac": "00:06:8E:41:C2:63"
+        },
+        {
+          "scan": "scan-2026-11-05.xml",
+          "ip": "10.20.0.63",
+          "mac": "00:06:8E:41:C2:63"
+        },
+        {
+          "scan": "scan-2026-11-06.xml",
+          "ip": "10.20.0.63",
+          "mac": "00:06:8E:41:C2:63"
+        },
+        {
+          "scan": "scan-2026-11-07.xml",
+          "ip": "10.20.0.63",
+          "mac": "00:06:8E:41:C2:63"
+        }
+      ],
+      "macs": [
+        "00:06:8E:41:C2:63"
+      ],
+      "hostnames": [],
+      "first_seen": "2026-11-02T02:00:00.000Z",
+      "last_seen": "2026-11-07T02:00:00.000Z",
+      "is_virtual": false,
+      "flags": [],
+      "merge_notes": [
+        "new device (new MAC): first seen in scan-2026-11-02.xml at 10.20.0.63 (MAC 00:06:8E:41:C2:63)",
+        "seen in scan-2026-11-03.xml at 10.20.0.63 (MAC 00:06:8E:41:C2:63): MAC match",
+        "seen in scan-2026-11-04.xml at 10.20.0.63 (MAC 00:06:8E:41:C2:63): MAC match",
+        "seen in scan-2026-11-05.xml at 10.20.0.63 (MAC 00:06:8E:41:C2:63): MAC match",
+        "seen in scan-2026-11-06.xml at 10.20.0.63 (MAC 00:06:8E:41:C2:63): MAC match",
+        "seen in scan-2026-11-07.xml at 10.20.0.63 (MAC 00:06:8E:41:C2:63): MAC match"
+      ],
+      "open_ports_last": [
+        22,
+        80,
+        443,
+        4070
+      ],
+      "os_last": null
+    },
+    {
+      "id": "mac-00c0b75a1964",
+      "type": "iot",
+      "confidence": 0.75,
+      "classified_by": "llm",
+      "evidence": [
+        {
+          "signal": "probe-devicetype",
+          "description": "a conf=10 service probe reports a device type: port 21 probe: devicetype \"power-device\"",
+          "supports": "iot",
+          "weight": 0.5
+        },
+        {
+          "signal": "llm",
+          "description": "open_ports: 21 product APC FTP Server, devicetype power-device, conf 10",
+          "supports": "iot",
+          "weight": 0.75
+        },
+        {
+          "signal": "llm",
+          "description": "open_ports: 80 product APC Management Card httpd, devicetype power-device, conf 10",
+          "supports": "iot",
+          "weight": 0.75
+        },
+        {
+          "signal": "llm",
+          "description": "open_ports: 23 product APC PDU/UPS devices or Windows CE telnetd, conf 10",
+          "supports": "iot",
+          "weight": 0.75
+        }
+      ],
+      "sightings": [
+        {
+          "scan": "scan-2026-11-02.xml",
+          "ip": "10.20.0.64",
+          "mac": "00:C0:B7:5A:19:64"
+        },
+        {
+          "scan": "scan-2026-11-03.xml",
+          "ip": "10.20.0.64",
+          "mac": "00:C0:B7:5A:19:64"
+        },
+        {
+          "scan": "scan-2026-11-04.xml",
+          "ip": "10.20.0.64",
+          "mac": "00:C0:B7:5A:19:64"
+        },
+        {
+          "scan": "scan-2026-11-05.xml",
+          "ip": "10.20.0.64",
+          "mac": "00:C0:B7:5A:19:64"
+        },
+        {
+          "scan": "scan-2026-11-06.xml",
+          "ip": "10.20.0.64",
+          "mac": "00:C0:B7:5A:19:64"
+        },
+        {
+          "scan": "scan-2026-11-07.xml",
+          "ip": "10.20.0.64",
+          "mac": "00:C0:B7:5A:19:64"
+        }
+      ],
+      "macs": [
+        "00:C0:B7:5A:19:64"
+      ],
+      "hostnames": [],
+      "first_seen": "2026-11-02T02:00:00.000Z",
+      "last_seen": "2026-11-07T02:00:00.000Z",
+      "is_virtual": false,
+      "flags": [],
+      "merge_notes": [
+        "new device (new MAC): first seen in scan-2026-11-02.xml at 10.20.0.64 (MAC 00:C0:B7:5A:19:64)",
+        "seen in scan-2026-11-03.xml at 10.20.0.64 (MAC 00:C0:B7:5A:19:64): MAC match",
+        "seen in scan-2026-11-04.xml at 10.20.0.64 (MAC 00:C0:B7:5A:19:64): MAC match",
+        "seen in scan-2026-11-05.xml at 10.20.0.64 (MAC 00:C0:B7:5A:19:64): MAC match",
+        "seen in scan-2026-11-06.xml at 10.20.0.64 (MAC 00:C0:B7:5A:19:64): MAC match",
+        "seen in scan-2026-11-07.xml at 10.20.0.64 (MAC 00:C0:B7:5A:19:64): MAC match"
+      ],
+      "open_ports_last": [
+        21,
+        23,
+        80
+      ],
+      "os_last": null
+    },
+    {
+      "id": "mac-1866da445c24",
+      "type": "workstation",
+      "confidence": 0.8,
+      "classified_by": "rules",
+      "evidence": [
+        {
+          "signal": "os-client",
+          "description": "reliable OS is Windows 10/11 or macOS: OS Microsoft Windows 10 1607 - 11 23H2",
+          "supports": "workstation",
+          "weight": 0.4
+        },
+        {
+          "signal": "host-workstation",
+          "description": "hostname starts with lt-, pc-, ws-, dev-ws-, mbp- or desktop-: hostname lt-sales-01",
+          "supports": "workstation",
+          "weight": 0.4
+        }
+      ],
+      "sightings": [
+        {
+          "scan": "scan-2026-11-02.xml",
+          "ip": "10.20.0.70",
+          "mac": "18:66:DA:44:5C:24",
+          "hostname": "lt-sales-01"
+        },
+        {
+          "scan": "scan-2026-11-03.xml",
+          "ip": "10.20.0.70",
+          "mac": "18:66:DA:44:5C:24",
+          "hostname": "lt-sales-01"
+        },
+        {
+          "scan": "scan-2026-11-04.xml",
+          "ip": "10.20.0.70",
+          "mac": "18:66:DA:44:5C:24",
+          "hostname": "lt-sales-01"
+        },
+        {
+          "scan": "scan-2026-11-05.xml",
+          "ip": "10.20.0.71",
+          "mac": "18:66:DA:44:5C:24",
+          "hostname": "lt-sales-01"
+        },
+        {
+          "scan": "scan-2026-11-06.xml",
+          "ip": "10.20.0.71",
+          "mac": "18:66:DA:44:5C:24",
+          "hostname": "lt-sales-01"
+        },
+        {
+          "scan": "scan-2026-11-07.xml",
+          "ip": "10.20.0.71",
+          "mac": "18:66:DA:44:5C:24",
+          "hostname": "lt-sales-01"
+        }
+      ],
+      "macs": [
+        "18:66:DA:44:5C:24"
+      ],
+      "hostnames": [
+        "lt-sales-01"
+      ],
+      "first_seen": "2026-11-02T02:00:00.000Z",
+      "last_seen": "2026-11-07T02:00:00.000Z",
+      "is_virtual": false,
+      "flags": [],
+      "merge_notes": [
+        "new device (new MAC): first seen in scan-2026-11-02.xml at 10.20.0.70 (MAC 18:66:DA:44:5C:24), hostname lt-sales-01",
+        "seen in scan-2026-11-03.xml at 10.20.0.70 (MAC 18:66:DA:44:5C:24), hostname lt-sales-01: MAC match",
+        "seen in scan-2026-11-04.xml at 10.20.0.70 (MAC 18:66:DA:44:5C:24), hostname lt-sales-01: MAC match",
+        "seen in scan-2026-11-05.xml at 10.20.0.71 (MAC 18:66:DA:44:5C:24), hostname lt-sales-01: MAC match",
+        "IP changed 10.20.0.70 -> 10.20.0.71 in scan-2026-11-05.xml",
+        "seen in scan-2026-11-06.xml at 10.20.0.71 (MAC 18:66:DA:44:5C:24), hostname lt-sales-01: MAC match",
+        "seen in scan-2026-11-07.xml at 10.20.0.71 (MAC 18:66:DA:44:5C:24), hostname lt-sales-01: MAC match"
+      ],
+      "open_ports_last": [
+        135,
+        139,
+        445,
+        3389
+      ],
+      "os_last": "Microsoft Windows 10 1607 - 11 23H2"
+    },
+    {
+      "id": "mac-3cd92b52a825",
+      "type": "workstation",
+      "confidence": 0.8,
+      "classified_by": "rules",
+      "evidence": [
+        {
+          "signal": "os-client",
+          "description": "reliable OS is Windows 10/11 or macOS: OS Microsoft Windows 10 1607 - 11 23H2",
+          "supports": "workstation",
+          "weight": 0.4
+        },
+        {
+          "signal": "host-workstation",
+          "description": "hostname starts with lt-, pc-, ws-, dev-ws-, mbp- or desktop-: hostname lt-sales-02",
+          "supports": "workstation",
+          "weight": 0.4
+        }
+      ],
+      "sightings": [
+        {
+          "scan": "scan-2026-11-02.xml",
+          "ip": "10.20.0.73",
+          "mac": "3C:D9:2B:52:A8:25",
+          "hostname": "lt-sales-02"
+        },
+        {
+          "scan": "scan-2026-11-03.xml",
+          "ip": "10.20.0.73",
+          "mac": "3C:D9:2B:52:A8:25",
+          "hostname": "lt-sales-02"
+        },
+        {
+          "scan": "scan-2026-11-04.xml",
+          "ip": "10.20.0.73",
+          "mac": "3C:D9:2B:52:A8:25",
+          "hostname": "lt-sales-02"
+        },
+        {
+          "scan": "scan-2026-11-05.xml",
+          "ip": "10.20.0.70",
+          "mac": "3C:D9:2B:52:A8:25",
+          "hostname": "lt-sales-02"
+        },
+        {
+          "scan": "scan-2026-11-06.xml",
+          "ip": "10.20.0.70",
+          "mac": "3C:D9:2B:52:A8:25",
+          "hostname": "lt-sales-02"
+        },
+        {
+          "scan": "scan-2026-11-07.xml",
+          "ip": "10.20.0.70",
+          "mac": "3C:D9:2B:52:A8:25",
+          "hostname": "lt-sales-02"
+        }
+      ],
+      "macs": [
+        "3C:D9:2B:52:A8:25"
+      ],
+      "hostnames": [
+        "lt-sales-02"
+      ],
+      "first_seen": "2026-11-02T02:00:00.000Z",
+      "last_seen": "2026-11-07T02:00:00.000Z",
+      "is_virtual": false,
+      "flags": [],
+      "merge_notes": [
+        "new device (new MAC): first seen in scan-2026-11-02.xml at 10.20.0.73 (MAC 3C:D9:2B:52:A8:25), hostname lt-sales-02",
+        "seen in scan-2026-11-03.xml at 10.20.0.73 (MAC 3C:D9:2B:52:A8:25), hostname lt-sales-02: MAC match",
+        "seen in scan-2026-11-04.xml at 10.20.0.73 (MAC 3C:D9:2B:52:A8:25), hostname lt-sales-02: MAC match",
+        "seen in scan-2026-11-05.xml at 10.20.0.70 (MAC 3C:D9:2B:52:A8:25), hostname lt-sales-02: MAC match",
+        "IP changed 10.20.0.73 -> 10.20.0.70 in scan-2026-11-05.xml",
+        "seen in scan-2026-11-06.xml at 10.20.0.70 (MAC 3C:D9:2B:52:A8:25), hostname lt-sales-02: MAC match",
+        "seen in scan-2026-11-07.xml at 10.20.0.70 (MAC 3C:D9:2B:52:A8:25), hostname lt-sales-02: MAC match"
+      ],
+      "open_ports_last": [
+        135,
+        445
+      ],
+      "os_last": "Microsoft Windows 10 1607 - 11 23H2"
+    },
+    {
+      "id": "mac-1866da0e9122",
+      "type": "workstation",
+      "confidence": 0.8,
+      "classified_by": "rules",
+      "evidence": [
+        {
+          "signal": "os-client",
+          "description": "reliable OS is Windows 10/11 or macOS: OS Microsoft Windows 10 1607 - 11 23H2",
+          "supports": "workstation",
+          "weight": 0.4
+        },
+        {
+          "signal": "host-workstation",
+          "description": "hostname starts with lt-, pc-, ws-, dev-ws-, mbp- or desktop-: hostname lt-fin-02",
+          "supports": "workstation",
+          "weight": 0.4
+        }
+      ],
+      "sightings": [
+        {
+          "scan": "scan-2026-11-02.xml",
+          "ip": "10.20.0.101",
+          "mac": "18:66:DA:0E:91:22",
+          "hostname": "lt-fin-02"
+        },
+        {
+          "scan": "scan-2026-11-03.xml",
+          "ip": "10.20.0.101",
+          "mac": "18:66:DA:0E:91:22",
+          "hostname": "lt-fin-02"
+        },
+        {
+          "scan": "scan-2026-11-04.xml",
+          "ip": "10.20.0.101",
+          "mac": "18:66:DA:0E:91:22",
+          "hostname": "lt-fin-02"
+        },
+        {
+          "scan": "scan-2026-11-05.xml",
+          "ip": "10.20.0.101",
+          "mac": "18:66:DA:0E:91:22",
+          "hostname": "lt-fin-02"
+        },
+        {
+          "scan": "scan-2026-11-06.xml",
+          "ip": "10.20.0.101",
+          "mac": "18:66:DA:0E:91:22",
+          "hostname": "lt-fin-02"
+        },
+        {
+          "scan": "scan-2026-11-07.xml",
+          "ip": "10.20.0.101",
+          "mac": "18:66:DA:0E:91:22",
+          "hostname": "lt-fin-02"
+        }
+      ],
+      "macs": [
+        "18:66:DA:0E:91:22"
+      ],
+      "hostnames": [
+        "lt-fin-02"
+      ],
+      "first_seen": "2026-11-02T02:00:00.000Z",
+      "last_seen": "2026-11-07T02:00:00.000Z",
+      "is_virtual": false,
+      "flags": [],
+      "merge_notes": [
+        "new device (new MAC): first seen in scan-2026-11-02.xml at 10.20.0.101 (MAC 18:66:DA:0E:91:22), hostname lt-fin-02",
+        "seen in scan-2026-11-03.xml at 10.20.0.101 (MAC 18:66:DA:0E:91:22), hostname lt-fin-02: MAC match",
+        "seen in scan-2026-11-04.xml at 10.20.0.101 (MAC 18:66:DA:0E:91:22), hostname lt-fin-02: MAC match",
+        "seen in scan-2026-11-05.xml at 10.20.0.101 (MAC 18:66:DA:0E:91:22), hostname lt-fin-02: MAC match",
+        "seen in scan-2026-11-06.xml at 10.20.0.101 (MAC 18:66:DA:0E:91:22), hostname lt-fin-02: MAC match",
+        "seen in scan-2026-11-07.xml at 10.20.0.101 (MAC 18:66:DA:0E:91:22), hostname lt-fin-02: MAC match"
+      ],
+      "open_ports_last": [
+        135,
+        139,
+        445,
+        5357
+      ],
+      "os_last": "Microsoft Windows 10 1607 - 11 23H2"
+    },
+    {
+      "id": "mac-3cd92b0f6e23",
+      "type": "workstation",
+      "confidence": 0.8,
+      "classified_by": "rules",
+      "evidence": [
+        {
+          "signal": "os-client",
+          "description": "reliable OS is Windows 10/11 or macOS: OS Microsoft Windows 10 1607 - 11 23H2",
+          "supports": "workstation",
+          "weight": 0.4
+        },
+        {
+          "signal": "host-workstation",
+          "description": "hostname starts with lt-, pc-, ws-, dev-ws-, mbp- or desktop-: hostname lt-fin-03",
+          "supports": "workstation",
+          "weight": 0.4
+        }
+      ],
+      "sightings": [
+        {
+          "scan": "scan-2026-11-02.xml",
+          "ip": "10.20.0.102",
+          "mac": "3C:D9:2B:0F:6E:23",
+          "hostname": "lt-fin-03"
+        },
+        {
+          "scan": "scan-2026-11-03.xml",
+          "ip": "10.20.0.102",
+          "mac": "3C:D9:2B:0F:6E:23",
+          "hostname": "lt-fin-03"
+        },
+        {
+          "scan": "scan-2026-11-04.xml",
+          "ip": "10.20.0.102",
+          "mac": "3C:D9:2B:0F:6E:23",
+          "hostname": "lt-fin-03"
+        },
+        {
+          "scan": "scan-2026-11-05.xml",
+          "ip": "10.20.0.102",
+          "mac": "3C:D9:2B:0F:6E:23",
+          "hostname": "lt-fin-03"
+        },
+        {
+          "scan": "scan-2026-11-06.xml",
+          "ip": "10.20.0.102",
+          "mac": "3C:D9:2B:0F:6E:23",
+          "hostname": "lt-fin-03"
+        },
+        {
+          "scan": "scan-2026-11-07.xml",
+          "ip": "10.20.0.102",
+          "mac": "3C:D9:2B:0F:6E:23",
+          "hostname": "lt-fin-03"
+        }
+      ],
+      "macs": [
+        "3C:D9:2B:0F:6E:23"
+      ],
+      "hostnames": [
+        "lt-fin-03"
+      ],
+      "first_seen": "2026-11-02T02:00:00.000Z",
+      "last_seen": "2026-11-07T02:00:00.000Z",
+      "is_virtual": false,
+      "flags": [],
+      "merge_notes": [
+        "new device (new MAC): first seen in scan-2026-11-02.xml at 10.20.0.102 (MAC 3C:D9:2B:0F:6E:23), hostname lt-fin-03",
+        "seen in scan-2026-11-03.xml at 10.20.0.102 (MAC 3C:D9:2B:0F:6E:23), hostname lt-fin-03: MAC match",
+        "seen in scan-2026-11-04.xml at 10.20.0.102 (MAC 3C:D9:2B:0F:6E:23), hostname lt-fin-03: MAC match",
+        "seen in scan-2026-11-05.xml at 10.20.0.102 (MAC 3C:D9:2B:0F:6E:23), hostname lt-fin-03: MAC match",
+        "seen in scan-2026-11-06.xml at 10.20.0.102 (MAC 3C:D9:2B:0F:6E:23), hostname lt-fin-03: MAC match",
+        "seen in scan-2026-11-07.xml at 10.20.0.102 (MAC 3C:D9:2B:0F:6E:23), hostname lt-fin-03: MAC match"
+      ],
+      "open_ports_last": [
+        135,
+        139,
+        445
+      ],
+      "os_last": "Microsoft Windows 10 1607 - 11 23H2"
+    },
+    {
+      "id": "mac-b04f136a02d9",
+      "type": "workstation",
+      "confidence": 0.8,
+      "classified_by": "rules",
+      "evidence": [
+        {
+          "signal": "os-client",
+          "description": "reliable OS is Windows 10/11 or macOS: OS Apple macOS 13 (Ventura) - 14 (Sonoma) (Darwin 22.1.0 - 23.4.0)",
+          "supports": "workstation",
+          "weight": 0.4
+        },
+        {
+          "signal": "host-workstation",
+          "description": "hostname starts with lt-, pc-, ws-, dev-ws-, mbp- or desktop-: hostname mbp-ops-03",
+          "supports": "workstation",
+          "weight": 0.4
+        }
+      ],
+      "sightings": [
+        {
+          "scan": "scan-2026-11-02.xml",
+          "ip": "10.20.0.104",
+          "mac": "B0:4F:13:6A:02:D9",
+          "hostname": "mbp-ops-03"
+        },
+        {
+          "scan": "scan-2026-11-03.xml",
+          "ip": "10.20.0.104",
+          "mac": "B0:4F:13:6A:02:D9",
+          "hostname": "mbp-ops-03"
+        }
+      ],
+      "macs": [
+        "B0:4F:13:6A:02:D9"
+      ],
+      "hostnames": [
+        "mbp-ops-03"
+      ],
+      "first_seen": "2026-11-02T02:00:00.000Z",
+      "last_seen": "2026-11-03T02:00:00.000Z",
+      "is_virtual": false,
+      "flags": [
+        "shared_mac"
+      ],
+      "merge_notes": [
+        "new device (new MAC): first seen in scan-2026-11-02.xml at 10.20.0.104 (MAC B0:4F:13:6A:02:D9), hostname mbp-ops-03",
+        "seen in scan-2026-11-03.xml at 10.20.0.104 (MAC B0:4F:13:6A:02:D9), hostname mbp-ops-03: MAC match",
+        "MAC B0:4F:13:6A:02:D9 also used by mac-b04f136a02d9-2 in scan-2026-11-05.xml (different machine)"
+      ],
+      "open_ports_last": [
+        5000,
+        7000
+      ],
+      "os_last": "Apple macOS 13 (Ventura) - 14 (Sonoma) (Darwin 22.1.0 - 23.4.0)"
+    },
+    {
+      "id": "mac-b04f136a02d9-2",
+      "type": "workstation",
+      "confidence": 0.8,
+      "classified_by": "rules",
+      "evidence": [
+        {
+          "signal": "os-client",
+          "description": "reliable OS is Windows 10/11 or macOS: OS Microsoft Windows 10 1607 - 11 23H2",
+          "supports": "workstation",
+          "weight": 0.4
+        },
+        {
+          "signal": "host-workstation",
+          "description": "hostname starts with lt-, pc-, ws-, dev-ws-, mbp- or desktop-: hostname lt-fin-07",
+          "supports": "workstation",
+          "weight": 0.4
+        }
+      ],
+      "sightings": [
+        {
+          "scan": "scan-2026-11-05.xml",
+          "ip": "10.20.0.104",
+          "mac": "B0:4F:13:6A:02:D9",
+          "hostname": "lt-fin-07"
+        },
+        {
+          "scan": "scan-2026-11-06.xml",
+          "ip": "10.20.0.104",
+          "mac": "B0:4F:13:6A:02:D9",
+          "hostname": "lt-fin-07"
+        },
+        {
+          "scan": "scan-2026-11-07.xml",
+          "ip": "10.20.0.104",
+          "mac": "B0:4F:13:6A:02:D9",
+          "hostname": "lt-fin-07"
+        }
+      ],
+      "macs": [
+        "B0:4F:13:6A:02:D9"
+      ],
+      "hostnames": [
+        "lt-fin-07"
+      ],
+      "first_seen": "2026-11-05T02:00:00.000Z",
+      "last_seen": "2026-11-07T02:00:00.000Z",
+      "is_virtual": false,
+      "flags": [
+        "shared_mac"
+      ],
+      "merge_notes": [
+        "new device: MAC shared with mac-b04f136a02d9, hostname and OS differ; first seen in scan-2026-11-05.xml at 10.20.0.104 (MAC B0:4F:13:6A:02:D9), hostname lt-fin-07",
+        "seen in scan-2026-11-06.xml at 10.20.0.104 (MAC B0:4F:13:6A:02:D9), hostname lt-fin-07: MAC match",
+        "seen in scan-2026-11-07.xml at 10.20.0.104 (MAC B0:4F:13:6A:02:D9), hostname lt-fin-07: MAC match"
+      ],
+      "open_ports_last": [
+        135,
+        139,
+        445
+      ],
+      "os_last": "Microsoft Windows 10 1607 - 11 23H2"
+    },
+    {
+      "id": "mac-1866da217f28",
+      "type": "workstation",
+      "confidence": 0.75,
+      "classified_by": "llm",
+      "evidence": [
+        {
+          "signal": "host-workstation",
+          "description": "hostname starts with lt-, pc-, ws-, dev-ws-, mbp- or desktop-: hostname lt-hr-01",
+          "supports": "workstation",
+          "weight": 0.4
+        },
+        {
+          "signal": "llm",
+          "description": "hostnames: lt-hr-01 (matches lt- workstation prefix)",
+          "supports": "workstation",
+          "weight": 0.75
+        },
+        {
+          "signal": "llm",
+          "description": "rule_evidence: hostname starts with lt- -> workstation",
+          "supports": "workstation",
+          "weight": 0.75
+        }
+      ],
+      "sightings": [
+        {
+          "scan": "scan-2026-11-02.xml",
+          "ip": "10.20.0.106",
+          "mac": "18:66:DA:21:7F:28",
+          "hostname": "lt-hr-01"
+        },
+        {
+          "scan": "scan-2026-11-03.xml",
+          "ip": "10.20.0.106",
+          "mac": "18:66:DA:21:7F:28",
+          "hostname": "lt-hr-01"
+        },
+        {
+          "scan": "scan-2026-11-04.xml",
+          "ip": "10.20.0.106",
+          "mac": "18:66:DA:21:7F:28",
+          "hostname": "lt-hr-01"
+        },
+        {
+          "scan": "scan-2026-11-05.xml",
+          "ip": "10.20.0.106",
+          "mac": "18:66:DA:21:7F:28",
+          "hostname": "lt-hr-01"
+        },
+        {
+          "scan": "scan-2026-11-06.xml",
+          "ip": "10.20.0.106",
+          "mac": "18:66:DA:21:7F:28",
+          "hostname": "lt-hr-01"
+        },
+        {
+          "scan": "scan-2026-11-07.xml",
+          "ip": "10.20.0.106",
+          "mac": "18:66:DA:21:7F:28",
+          "hostname": "lt-hr-01"
+        }
+      ],
+      "macs": [
+        "18:66:DA:21:7F:28"
+      ],
+      "hostnames": [
+        "lt-hr-01"
+      ],
+      "first_seen": "2026-11-02T02:00:00.000Z",
+      "last_seen": "2026-11-07T02:00:00.000Z",
+      "is_virtual": false,
+      "flags": [],
+      "merge_notes": [
+        "new device (new MAC): first seen in scan-2026-11-02.xml at 10.20.0.106 (MAC 18:66:DA:21:7F:28), hostname lt-hr-01",
+        "seen in scan-2026-11-03.xml at 10.20.0.106 (MAC 18:66:DA:21:7F:28), hostname lt-hr-01: MAC match",
+        "seen in scan-2026-11-04.xml at 10.20.0.106 (MAC 18:66:DA:21:7F:28), hostname lt-hr-01: MAC match",
+        "seen in scan-2026-11-05.xml at 10.20.0.106 (MAC 18:66:DA:21:7F:28), hostname lt-hr-01: MAC match",
+        "seen in scan-2026-11-06.xml at 10.20.0.106 (MAC 18:66:DA:21:7F:28), hostname lt-hr-01: MAC match",
+        "seen in scan-2026-11-07.xml at 10.20.0.106 (MAC 18:66:DA:21:7F:28), hostname lt-hr-01: MAC match"
+      ],
+      "open_ports_last": [],
+      "os_last": null
+    },
+    {
+      "id": "mac-1866da931229",
+      "type": "workstation",
+      "confidence": 0.75,
+      "classified_by": "llm",
+      "evidence": [
+        {
+          "signal": "host-workstation",
+          "description": "hostname starts with lt-, pc-, ws-, dev-ws-, mbp- or desktop-: hostname dev-ws-01",
+          "supports": "workstation",
+          "weight": 0.4
+        },
+        {
+          "signal": "llm",
+          "description": "hostnames: dev-ws-01 (matches dev-ws- workstation prefix)",
+          "supports": "workstation",
+          "weight": 0.75
+        },
+        {
+          "signal": "llm",
+          "description": "os: Linux 6.1 - 6.8, class general purpose, accuracy 97",
+          "supports": "workstation",
+          "weight": 0.75
+        },
+        {
+          "signal": "llm",
+          "description": "open_ports: 22 product OpenSSH 9.6p1 Ubuntu, conf 10",
+          "supports": "workstation",
+          "weight": 0.75
+        }
+      ],
+      "sightings": [
+        {
+          "scan": "scan-2026-11-02.xml",
+          "ip": "10.20.0.107",
+          "mac": "18:66:DA:93:12:29",
+          "hostname": "dev-ws-01"
+        },
+        {
+          "scan": "scan-2026-11-03.xml",
+          "ip": "10.20.0.107",
+          "mac": "18:66:DA:93:12:29",
+          "hostname": "dev-ws-01"
+        },
+        {
+          "scan": "scan-2026-11-04.xml",
+          "ip": "10.20.0.107",
+          "mac": "18:66:DA:93:12:29",
+          "hostname": "dev-ws-01"
+        },
+        {
+          "scan": "scan-2026-11-05.xml",
+          "ip": "10.20.0.107",
+          "mac": "18:66:DA:93:12:29",
+          "hostname": "dev-ws-01"
+        },
+        {
+          "scan": "scan-2026-11-06.xml",
+          "ip": "10.20.0.107",
+          "mac": "18:66:DA:93:12:29",
+          "hostname": "dev-ws-01"
+        },
+        {
+          "scan": "scan-2026-11-07.xml",
+          "ip": "10.20.0.107",
+          "mac": "18:66:DA:93:12:29",
+          "hostname": "dev-ws-01"
+        }
+      ],
+      "macs": [
+        "18:66:DA:93:12:29"
+      ],
+      "hostnames": [
+        "dev-ws-01"
+      ],
+      "first_seen": "2026-11-02T02:00:00.000Z",
+      "last_seen": "2026-11-07T02:00:00.000Z",
+      "is_virtual": false,
+      "flags": [],
+      "merge_notes": [
+        "new device (new MAC): first seen in scan-2026-11-02.xml at 10.20.0.107 (MAC 18:66:DA:93:12:29), hostname dev-ws-01",
+        "seen in scan-2026-11-03.xml at 10.20.0.107 (MAC 18:66:DA:93:12:29), hostname dev-ws-01: MAC match",
+        "seen in scan-2026-11-04.xml at 10.20.0.107 (MAC 18:66:DA:93:12:29), hostname dev-ws-01: MAC match",
+        "seen in scan-2026-11-05.xml at 10.20.0.107 (MAC 18:66:DA:93:12:29), hostname dev-ws-01: MAC match",
+        "seen in scan-2026-11-06.xml at 10.20.0.107 (MAC 18:66:DA:93:12:29), hostname dev-ws-01: MAC match",
+        "seen in scan-2026-11-07.xml at 10.20.0.107 (MAC 18:66:DA:93:12:29), hostname dev-ws-01: MAC match"
+      ],
+      "open_ports_last": [
+        22,
+        3000
+      ],
+      "os_last": "Linux 6.1 - 6.8"
+    },
+    {
+      "id": "mac-1866da7c4030",
+      "type": "workstation",
+      "confidence": 0.8,
+      "classified_by": "rules",
+      "evidence": [
+        {
+          "signal": "os-client",
+          "description": "reliable OS is Windows 10/11 or macOS: OS Microsoft Windows 10 1607 - 11 23H2",
+          "supports": "workstation",
+          "weight": 0.4
+        },
+        {
+          "signal": "host-workstation",
+          "description": "hostname starts with lt-, pc-, ws-, dev-ws-, mbp- or desktop-: hostname lt-new-hire",
+          "supports": "workstation",
+          "weight": 0.4
+        }
+      ],
+      "sightings": [
+        {
+          "scan": "scan-2026-11-05.xml",
+          "ip": "10.20.0.108",
+          "mac": "18:66:DA:7C:40:30",
+          "hostname": "lt-new-hire"
+        },
+        {
+          "scan": "scan-2026-11-06.xml",
+          "ip": "10.20.0.108",
+          "mac": "18:66:DA:7C:40:30",
+          "hostname": "lt-new-hire"
+        },
+        {
+          "scan": "scan-2026-11-07.xml",
+          "ip": "10.20.0.108",
+          "mac": "18:66:DA:7C:40:30",
+          "hostname": "lt-new-hire"
+        }
+      ],
+      "macs": [
+        "18:66:DA:7C:40:30"
+      ],
+      "hostnames": [
+        "lt-new-hire"
+      ],
+      "first_seen": "2026-11-05T02:00:00.000Z",
+      "last_seen": "2026-11-07T02:00:00.000Z",
+      "is_virtual": false,
+      "flags": [],
+      "merge_notes": [
+        "new device (new MAC): first seen in scan-2026-11-05.xml at 10.20.0.108 (MAC 18:66:DA:7C:40:30), hostname lt-new-hire",
+        "seen in scan-2026-11-06.xml at 10.20.0.108 (MAC 18:66:DA:7C:40:30), hostname lt-new-hire: MAC match",
+        "seen in scan-2026-11-07.xml at 10.20.0.108 (MAC 18:66:DA:7C:40:30), hostname lt-new-hire: MAC match"
+      ],
+      "open_ports_last": [
+        135,
+        139,
+        445
+      ],
+      "os_last": "Microsoft Windows 10 1607 - 11 23H2"
+    },
+    {
+      "id": "mac-3cd92ba15d31",
+      "type": "workstation",
+      "confidence": 0.8,
+      "classified_by": "rules",
+      "evidence": [
+        {
+          "signal": "os-client",
+          "description": "reliable OS is Windows 10/11 or macOS: OS Microsoft Windows 10 1607 - 11 23H2",
+          "supports": "workstation",
+          "weight": 0.4
+        },
+        {
+          "signal": "host-workstation",
+          "description": "hostname starts with lt-, pc-, ws-, dev-ws-, mbp- or desktop-: hostname pc-reception",
+          "supports": "workstation",
+          "weight": 0.4
+        }
+      ],
+      "sightings": [
+        {
+          "scan": "scan-2026-11-02.xml",
+          "ip": "10.20.0.109",
+          "mac": "3C:D9:2B:A1:5D:31",
+          "hostname": "pc-reception"
+        },
+        {
+          "scan": "scan-2026-11-03.xml",
+          "ip": "10.20.0.109",
+          "mac": "3C:D9:2B:A1:5D:31",
+          "hostname": "pc-reception"
+        },
+        {
+          "scan": "scan-2026-11-05.xml",
+          "ip": "10.20.0.109",
+          "mac": "3C:D9:2B:A1:5D:31",
+          "hostname": "pc-reception"
+        },
+        {
+          "scan": "scan-2026-11-06.xml",
+          "ip": "10.20.0.109",
+          "mac": "3C:D9:2B:A1:5D:31",
+          "hostname": "pc-reception"
+        },
+        {
+          "scan": "scan-2026-11-07.xml",
+          "ip": "10.20.0.109",
+          "mac": "3C:D9:2B:A1:5D:31",
+          "hostname": "pc-reception"
+        }
+      ],
+      "macs": [
+        "3C:D9:2B:A1:5D:31"
+      ],
+      "hostnames": [
+        "pc-reception"
+      ],
+      "first_seen": "2026-11-02T02:00:00.000Z",
+      "last_seen": "2026-11-07T02:00:00.000Z",
+      "is_virtual": false,
+      "flags": [],
+      "merge_notes": [
+        "new device (new MAC): first seen in scan-2026-11-02.xml at 10.20.0.109 (MAC 3C:D9:2B:A1:5D:31), hostname pc-reception",
+        "seen in scan-2026-11-03.xml at 10.20.0.109 (MAC 3C:D9:2B:A1:5D:31), hostname pc-reception: MAC match",
+        "seen in scan-2026-11-05.xml at 10.20.0.109 (MAC 3C:D9:2B:A1:5D:31), hostname pc-reception: MAC match",
+        "seen in scan-2026-11-06.xml at 10.20.0.109 (MAC 3C:D9:2B:A1:5D:31), hostname pc-reception: MAC match",
+        "seen in scan-2026-11-07.xml at 10.20.0.109 (MAC 3C:D9:2B:A1:5D:31), hostname pc-reception: MAC match"
+      ],
+      "open_ports_last": [
+        135,
+        139,
+        445,
+        3389
+      ],
+      "os_last": "Microsoft Windows 10 1607 - 11 23H2"
+    },
+    {
+      "id": "host-jamie-iphone",
+      "type": "phone",
+      "confidence": 0.95,
+      "classified_by": "rules",
+      "evidence": [
+        {
+          "signal": "os-class",
+          "description": "reliable OS fingerprint class: OS class \"phone\" (Apple iOS 16 - 17)",
+          "supports": "phone",
+          "weight": 0.3
+        },
+        {
+          "signal": "port-ios",
+          "description": "62078 (iOS lockdown/sync) open: open: 62078",
+          "supports": "phone",
+          "weight": 0.4
+        },
+        {
+          "signal": "host-mobile",
+          "description": "hostname contains iphone, android or pixel: hostname jamie-iphone",
+          "supports": "phone",
+          "weight": 0.4
+        }
+      ],
+      "sightings": [
+        {
+          "scan": "scan-2026-11-02.xml",
+          "ip": "10.20.0.112",
+          "mac": "9A:3F:6C:21:07:B4",
+          "hostname": "jamie-iphone"
+        },
+        {
+          "scan": "scan-2026-11-03.xml",
+          "ip": "10.20.0.112",
+          "mac": "9A:3F:6C:21:07:B4",
+          "hostname": "jamie-iphone"
+        },
+        {
+          "scan": "scan-2026-11-05.xml",
+          "ip": "10.20.0.137",
+          "mac": "6E:12:D0:8B:55:C3",
+          "hostname": "jamie-iphone"
+        },
+        {
+          "scan": "scan-2026-11-06.xml",
+          "ip": "10.20.0.137",
+          "mac": "6E:12:D0:8B:55:C3",
+          "hostname": "jamie-iphone"
+        },
+        {
+          "scan": "scan-2026-11-07.xml",
+          "ip": "10.20.0.137",
+          "mac": "6E:12:D0:8B:55:C3",
+          "hostname": "jamie-iphone"
+        }
+      ],
+      "macs": [
+        "9A:3F:6C:21:07:B4",
+        "6E:12:D0:8B:55:C3"
+      ],
+      "hostnames": [
+        "jamie-iphone"
+      ],
+      "first_seen": "2026-11-02T02:00:00.000Z",
+      "last_seen": "2026-11-07T02:00:00.000Z",
+      "is_virtual": false,
+      "flags": [
+        "randomized_mac"
+      ],
+      "merge_notes": [
+        "new device (randomized MAC, no device with hostname jamie-iphone and a similar profile): first seen in scan-2026-11-02.xml at 10.20.0.112 (MAC 9A:3F:6C:21:07:B4), hostname jamie-iphone",
+        "seen in scan-2026-11-03.xml at 10.20.0.112 (MAC 9A:3F:6C:21:07:B4, randomized): hostname jamie-iphone match + open-port Jaccard 1.00",
+        "seen in scan-2026-11-05.xml at 10.20.0.137 (MAC 6E:12:D0:8B:55:C3, randomized): hostname jamie-iphone match + open-port Jaccard 1.00",
+        "IP changed 10.20.0.112 -> 10.20.0.137 in scan-2026-11-05.xml",
+        "seen in scan-2026-11-06.xml at 10.20.0.137 (MAC 6E:12:D0:8B:55:C3, randomized): hostname jamie-iphone match + open-port Jaccard 1.00",
+        "seen in scan-2026-11-07.xml at 10.20.0.137 (MAC 6E:12:D0:8B:55:C3, randomized): hostname jamie-iphone match + open-port Jaccard 1.00"
+      ],
+      "open_ports_last": [
+        62078
+      ],
+      "os_last": "Apple iOS 16 - 17"
+    },
+    {
+      "id": "mac-dca6325f0b37",
+      "type": "unknown",
+      "confidence": 0,
+      "classified_by": "none",
+      "evidence": [
+        {
+          "signal": "insufficient-evidence",
+          "description": "insufficient evidence: no open ports, no hostname",
+          "supports": "unknown",
+          "weight": 0
+        }
+      ],
+      "sightings": [
+        {
+          "scan": "scan-2026-11-02.xml",
+          "ip": "10.20.0.120",
+          "mac": "DC:A6:32:5F:0B:37"
+        },
+        {
+          "scan": "scan-2026-11-03.xml",
+          "ip": "10.20.0.120",
+          "mac": "DC:A6:32:5F:0B:37"
+        },
+        {
+          "scan": "scan-2026-11-04.xml",
+          "ip": "10.20.0.120",
+          "mac": "DC:A6:32:5F:0B:37"
+        },
+        {
+          "scan": "scan-2026-11-05.xml",
+          "ip": "10.20.0.120",
+          "mac": "DC:A6:32:5F:0B:37"
+        },
+        {
+          "scan": "scan-2026-11-06.xml",
+          "ip": "10.20.0.120",
+          "mac": "DC:A6:32:5F:0B:37"
+        },
+        {
+          "scan": "scan-2026-11-07.xml",
+          "ip": "10.20.0.120",
+          "mac": "DC:A6:32:5F:0B:37"
+        }
+      ],
+      "macs": [
+        "DC:A6:32:5F:0B:37"
+      ],
+      "hostnames": [],
+      "first_seen": "2026-11-02T02:00:00.000Z",
+      "last_seen": "2026-11-07T02:00:00.000Z",
+      "is_virtual": false,
+      "flags": [],
+      "merge_notes": [
+        "new device (new MAC): first seen in scan-2026-11-02.xml at 10.20.0.120 (MAC DC:A6:32:5F:0B:37)",
+        "seen in scan-2026-11-03.xml at 10.20.0.120 (MAC DC:A6:32:5F:0B:37): MAC match",
+        "seen in scan-2026-11-04.xml at 10.20.0.120 (MAC DC:A6:32:5F:0B:37): MAC match",
+        "seen in scan-2026-11-05.xml at 10.20.0.120 (MAC DC:A6:32:5F:0B:37): MAC match",
+        "seen in scan-2026-11-06.xml at 10.20.0.120 (MAC DC:A6:32:5F:0B:37): MAC match",
+        "seen in scan-2026-11-07.xml at 10.20.0.120 (MAC DC:A6:32:5F:0B:37): MAC match"
+      ],
+      "open_ports_last": [],
+      "os_last": null
+    },
+    {
+      "id": "ip-10-20-0-141-scan-2026-11-04",
+      "type": "unknown",
+      "confidence": 0,
+      "classified_by": "none",
+      "evidence": [
+        {
+          "signal": "insufficient-evidence",
+          "description": "insufficient evidence: no open ports, no hostname",
+          "supports": "unknown",
+          "weight": 0
+        }
+      ],
+      "sightings": [
+        {
+          "scan": "scan-2026-11-04.xml",
+          "ip": "10.20.0.141",
+          "mac": "DA:4C:91:0E:63:7A"
+        }
+      ],
+      "macs": [
+        "DA:4C:91:0E:63:7A"
+      ],
+      "hostnames": [],
+      "first_seen": "2026-11-04T02:00:00.000Z",
+      "last_seen": "2026-11-04T02:00:00.000Z",
+      "is_virtual": false,
+      "flags": [
+        "randomized_mac"
+      ],
+      "merge_notes": [
+        "new device (randomized MAC and no hostname: cannot be linked to other scans): first seen in scan-2026-11-04.xml at 10.20.0.141 (MAC DA:4C:91:0E:63:7A)"
+      ],
+      "open_ports_last": [],
+      "os_last": null
+    }
+  ]
+}
